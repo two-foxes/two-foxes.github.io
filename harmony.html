@@ -62,6 +62,15 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
 .score text{font:40px Bravura;letter-spacing:0;font-kerning:none}.score .head{fill:var(--gold)}
 .chords button.on .score{color:var(--gold)}.chords button.on .head{fill:var(--mint)}
 @media(max-width:600px){.score{width:97%}.chords b{font-size:27px}.score path{stroke-width:1.35}}
+.sheet{width:100%;display:block;margin:10px auto 14px;overflow:visible;fill:currentColor}
+.sheet path{stroke:currentColor;stroke-width:1;opacity:.55}.sheet .ledger{opacity:1;stroke-width:1.5}
+.sheet text{font:40px Bravura}.sheet .chordname{font:600 18px var(--serif);text-anchor:middle}
+.part0{color:#ffda9a}.part1{color:#89ded1}.part2{color:#d2bcff}.sheet .note{fill:currentColor}
+.sheet .lit,.sheet .lit .note{color:#fff;fill:white;filter:drop-shadow(0 0 4px #ffcf79)}
+.sheet .resolution:nth-of-type(even)>.note:first-of-type{color:var(--gold)}
+.solo:before,#all:before,[data-cadence]:before,#compare:before{content:'▶ ';font-size:11px}
+.playing button.active:before{content:'■ '}
+@media(max-width:480px){.playing{gap:6px}.playing button{font-size:14px;padding-inline:8px}.sheet .chordname{font-size:19px}}
 </style></head>
 <body id="top"><header><span class="brand"><i>✦</i>Две лисы</span><nav><a href="./index.html">Стихи</a><a href="#voices">Голоса ↓</a></nav></header>
 <div class="hero"><p class="kicker">Кино · Виктор Цой</p><h1>Пачка <em>сигарет</em></h1><small>Как один бас меняет ощущение дома</small></div>
@@ -79,17 +88,15 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
 <section id="voices" class="chapter"><div class="kicker">02 / 04</div><h2>Лестница из трёх голосов</h2>
 <p>Попробуй услышать только средний голос. В одном из возможных расположений трезвучий C, D и Em все три линии идут вверх. Одинаково ли велик последний шаг?</p>
 <div class="study"><div class="studynote">Послушай одну линию или все три сразу.</div>
-<div class="voice titles"><span>Голос</span><span>C</span><span>D</span><span>Em</span></div>
-<div class="voice"><button>Верхний</button><b>соль</b><b>ля</b><b>си</b></div>
-<div class="voice focus"><button>Средний</button><b>ми</b><b>фа♯</b><b>соль</b></div>
-<div class="voice"><button>Нижний</button><b>до</b><b>ре</b><b>ми</b></div>
-<div class="playing"><button id="all">Три голоса вместе</button></div></div>
+<svg class="sheet" viewBox="0 0 374 103" role="img" aria-label="Трезвучия C, D и Em. Верхний голос соль, ля, си; средний ми, фа-диез, соль; нижний до, ре, ми."><path d="M3 33H371"/><path d="M3 43H371"/><path d="M3 53H371"/><path d="M3 63H371"/><path d="M3 73H371"/><text x="8" y="63">&#xE050;</text><text x="95" y="16" class="chordname">C</text><path d="M147 33v40"/><text x="205" y="16" class="chordname">D</text><path d="M257 33v40"/><text x="315" y="16" class="chordname">Em</text><path d="M367 33v40"/><g class="melody part0"><g class="note" data-pitch="67"><text x="87" y="63">&#xE0A2;</text></g><g class="note" data-pitch="69"><text x="197" y="58">&#xE0A2;</text></g><g class="note" data-pitch="71"><text x="307" y="53">&#xE0A2;</text></g></g><g class="melody part1"><g class="note" data-pitch="64"><text x="87" y="73">&#xE0A2;</text></g><g class="note" data-pitch="66"><text x="181" y="68">&#xE262;</text><text x="197" y="68">&#xE0A2;</text></g><g class="note" data-pitch="67"><text x="307" y="63">&#xE0A2;</text></g></g><g class="melody part2"><g class="note" data-pitch="60"><path class="ledger" d="M82 83h27"/><text x="87" y="83">&#xE0A2;</text></g><g class="note" data-pitch="62"><text x="197" y="78">&#xE0A2;</text></g><g class="note" data-pitch="64"><text x="307" y="73">&#xE0A2;</text></g></g></svg>
+<div class="playing"><button class="part0 solo">Верхний</button><button class="part1 solo">Средний</button><button class="part2 solo">Нижний</button><button id="all">Три голоса вместе</button></div></div>
 <p>У крайних голосов последний шаг — целый тон. А фа-диез и соль на клавиатуре соседи: между ними всего <strong>полтона</strong>. Одна линия будто раньше остальных разглядела дом.</p>
 </section>
 <section id="cadence" class="chapter"><div class="kicker">03 / 04</div><h2>Кого обманула каденция?</h2>
 <p>В соль мажоре те же четыре аккорда можно прочитать как <strong>ii → IV → V → vi</strong>. Здесь D уже доминанта. Добавим к нему до — получим D7, доминантсептаккорд. Теперь в нём звучит тритон: фа-диез и до.</p>
 <p>Попробуй сначала D7 → G, затем D7 → Em. В обоих случаях фа-диез может подняться в соль, а до опуститься в си. Оба голоса проходят по полтона и приходят в одну и ту же пару звуков. Но под ними меняется бас.</p>
 <div class="study"><div class="studynote">В этом сравнении в G опущена квинта (ре). Верхние голоса в обоих финалах совпадают. Меняется только бас: соль или ми.</div>
+<svg class="sheet" viewBox="0 0 374 179" role="img" aria-label="Скрипичный и басовый ключи. D7 в G и D7 в Em. В финале отличается только нижний голос: соль или ми."><path d="M3 33H371"/><path d="M3 43H371"/><path d="M3 53H371"/><path d="M3 63H371"/><path d="M3 73H371"/><text x="8" y="63">&#xE050;</text><path d="M3 113H371"/><path d="M3 123H371"/><path d="M3 133H371"/><path d="M3 143H371"/><path d="M3 153H371"/><text x="8" y="123">&#xE062;</text><path d="M3 33v120M207 33v120M211 33v120M371 33v120"/><g class="resolution" data-name="D7"><text x="84" y="16" class="chordname">D7</text><path d="M115 33v40M115 113v40"/><g class="note" data-pitch="50"><text x="76" y="133">&#xE0A2;</text></g><g class="note" data-pitch="57"><text x="76" y="113">&#xE0A2;</text></g><g class="note" data-pitch="60"><path class="ledger" d="M71 83h27"/><text x="76" y="83">&#xE0A2;</text></g><g class="note" data-pitch="66"><text x="60" y="68">&#xE262;</text><text x="76" y="68">&#xE0A2;</text></g></g><g class="resolution" data-name="G"><text x="162" y="16" class="chordname">G</text><path d="M193 33v40M193 113v40"/><g class="note" data-pitch="43"><text x="154" y="153">&#xE0A2;</text></g><g class="note" data-pitch="55"><text x="154" y="118">&#xE0A2;</text></g><g class="note" data-pitch="59"><path class="ledger" d="M149 83h27"/><text x="154" y="88">&#xE0A2;</text></g><g class="note" data-pitch="67"><text x="154" y="63">&#xE0A2;</text></g></g><g class="resolution" data-name="D7"><text x="240" y="16" class="chordname">D7</text><path d="M271 33v40M271 113v40"/><g class="note" data-pitch="50"><text x="232" y="133">&#xE0A2;</text></g><g class="note" data-pitch="57"><text x="232" y="113">&#xE0A2;</text></g><g class="note" data-pitch="60"><path class="ledger" d="M227 83h27"/><text x="232" y="83">&#xE0A2;</text></g><g class="note" data-pitch="66"><text x="216" y="68">&#xE262;</text><text x="232" y="68">&#xE0A2;</text></g></g><g class="resolution" data-name="Em"><text x="318" y="16" class="chordname">Em</text><path d="M349 33v40M349 113v40"/><g class="note" data-pitch="40"><path class="ledger" d="M305 163h27"/><text x="310" y="163">&#xE0A2;</text></g><g class="note" data-pitch="55"><text x="310" y="118">&#xE0A2;</text></g><g class="note" data-pitch="59"><path class="ledger" d="M305 83h27"/><text x="310" y="88">&#xE0A2;</text></g><g class="note" data-pitch="67"><text x="310" y="63">&#xE0A2;</text></g></g></svg>
 <div class="playing"><button data-cadence="G">D7 → G</button><button data-cadence="Em">D7 → Em</button><button id="compare">Сравнить подряд</button></div></div>
 <p>Если ухо ждало в конце фразы соль мажор, а получило ми минор, это можно услышать как <strong>прерванную, или обманную, каденцию</strong>: V7 → vi вместо V7 → I. Если дом с самого начала в Em, то VII7 → i может звучать как обычное возвращение. Одно наличие септимы ещё не делает каденцию обманной.</p>
 </section>
@@ -106,10 +113,11 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
   const all = selector => [...document.querySelectorAll(selector)];
   const scores = all('.chords button');
   const chords = Object.fromEntries(scores.map(b=>[b.dataset.chord,b.dataset.midi.split(',').map(Number)]));
-  // Отдельный опыт: в G опускаем квинту, меняем только бас.
-  const cadence = {D7:[50,57,60,66],G:[43,55,59,67],Em:[40,55,59,67]};
+  const pitches = g => [...g.querySelectorAll('.note')].map(n=>Number(n.dataset.pitch));
+  const endings = all('.resolution');
+  const rows = all('.melody');
   const steps = ['Am','C','D','Em'];
-  const lines = [[67,69,71],[64,66,67],[60,62,64]];
+  const lines = rows.map(pitches);
   const keys = [];
   let audio, active, timers=[], group, serial=0;
   function paint() {
@@ -168,17 +176,20 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
   };
   $('#play').onclick=()=>listen($('#play'),steps.map(n=>chords[n]),i=>keys[i].classList.add('on'));
   scores.forEach(b=>b.onclick=()=>listen(b,[chords[b.dataset.chord]],()=>b.classList.add('on')));
-  const rows=all('.voice:not(.titles)');
-  rows.forEach((row,r)=>{
-    const b=row.querySelector('button');
-    b.onclick=()=>listen(b,lines[r].map(n=>[n]),i=>row.querySelectorAll('b')[i].classList.add('lit'),.83);
+  function light(row,i){row.querySelectorAll('.note')[i].classList.add('lit')}
+  all('.solo').forEach((b,r)=>{
+    b.onclick=()=>listen(b,lines[r].map(n=>[n]),i=>light(rows[r],i),.94);
   });
   $('#all').onclick=()=>listen($('#all'),[0,1,2].map(i=>lines.map(a=>a[i])),i=>{
-    rows.forEach(r=>r.querySelectorAll('b')[i].classList.add('lit'));
+    rows.forEach(r=>light(r,i));
   },1.15);
-  for(const b of all('[data-cadence]'))b.onclick=()=>listen(b,[cadence.D7,cadence[b.dataset.cadence]]);
-  $('#compare').onclick=()=>listen($('#compare'),['D7','G','D7','Em'].map(k=>cadence[k]),i=>{
-    const target=$(`[data-cadence="${i<2?'G':'Em'}"]`);target.classList.add('on');
+  for(const b of all('[data-cadence]'))b.onclick=()=>{
+    const start=b.dataset.cadence==='G'?0:2;
+    listen(b,endings.slice(start,start+2).map(pitches),i=>endings[start+i].classList.add('lit'));
+  };
+  $('#compare').onclick=()=>listen($('#compare'),endings.map(pitches),i=>{
+    endings[i].classList.add('lit');
+    $(`[data-cadence="${i<2?'G':'Em'}"]`).classList.add('on');
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});paint();
