@@ -71,6 +71,11 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
 .solo:before,#all:before,[data-cadence]:before,#compare:before{content:'▶ ';font-size:11px}
 .playing button.active:before{content:'■ '}
 @media(max-width:480px){.playing{gap:6px}.playing button{font-size:14px;padding-inline:8px}.sheet .chordname{font-size:19px}}
+.sheet .track{stroke-width:1.8;stroke-linecap:round;opacity:.85}
+#inversions{scroll-margin-top:16px}.bass-toggle{display:inline-flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;color:#d2bcff;margin-top:10px}.bass-toggle input{margin:0;accent-color:#d2bcff;width:20px;height:20px}
+.inversion.bass .part0,.inversion.bass .part1{opacity:.13}
+.inversion .voicing.lit .chordname{fill:var(--gold)}.inversion .voicing.lit .note{fill:white}
+#inversions .playing button:before{content:'▶ ';font-size:11px}#inversions .playing button.active:before{content:'■ '}
 </style></head>
 <body id="top"><header><span class="brand"><i>✦</i>Две лисы</span><nav><a href="./index.html">Стихи</a><a href="#voices">Голоса ↓</a></nav></header>
 <div class="hero"><p class="kicker">Кино · Виктор Цой</p><h1>Пачка <em>сигарет</em></h1><small>Как один бас меняет ощущение дома</small></div>
@@ -82,9 +87,16 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
 <noscript>Для примеров нужен JavaScript. Весь разбор можно прочесть без него.</noscript>
 <section id="home" class="chapter"><div class="kicker">01 / 04</div><h2>Если дом — Em</h2>
 <p>В припеве «Пачки сигарет» группы «Кино» возьмём за основу <strong>Am → C → D → Em</strong>. Это один из вариантов аккомпанемента. А если заменить последний аккорд на G? Где хочется поставить точку?</p>
-<p>В тональности Em этот путь можно записать <strong>iv → VI → VII → i</strong>. Первый аккорд, Am, — минорная субдоминанта. Сравни два способа перейти от него к C.</p>
-<p>На карточках сверху оба аккорда в основном виде. Снизу вверх: <strong>A–C–E → C–E–G</strong>. Если вести нижний голос в нижний, средний в средний и верхний в верхний, поднимутся все три.</p>
-<p>А теперь оставь C и E на месте и опусти только A на целый тон: <strong>A–C–E → G–C–E</strong>. Получится C/G — второе обращение того же аккорда C. Буква после косой черты показывает, какая нота звучит в басу.</p>
+<p>Зачем сравнивать два перехода из Am в C? Представь, что ты подбираешь аккомпанемент к этому припеву. Хочется, чтобы на втором аккорде вся фраза поднялась, или чтобы смена прозвучала почти незаметно? Для этого можно оставить те же аккорды и по-разному разложить их под пальцами.</p>
+<p>В обоих примерах второй аккорд состоит из <strong>C, E и G</strong>. Слева внизу звучит C. Справа мы перенесли G на октаву вниз, под C и E. Отсюда обозначение <strong>C/G</strong>: играем аккорд C, а в басу — G. Послушай сначала только бас, а потом все три голоса. В каком варианте переход кажется плавнее?</p>
+<div id="inversions" class="study" role="group" aria-label="Два способа сыграть переход из Am в C">
+<div class="studynote">Следи за <span class="part2">нижним голосом</span>: слева A → C, справа A → G.</div>
+<svg class="sheet inversion" viewBox="0 0 374 114" role="img" aria-label="Слева Am в C: три голоса вверх. Справа Am в C/G: A опускается к G, ноты C и E остаются на месте."><path d="M3 33H371"/><path d="M3 43H371"/><path d="M3 53H371"/><path d="M3 63H371"/><path d="M3 73H371"/><text x="8" y="63">&#xE050;</text><path d="M3 33v40M125 33v40M207 33v40M211 33v40M286 33v40M371 33v40"/><g class="voicing"><text x="84" y="16" class="chordname">Am</text><g class="part2"><g class="note" data-pitch="57"><path class="ledger" d="M71 83h27"/><path class="ledger" d="M71 93h27"/><text x="76" y="93">&#xE0A2;</text></g></g><g class="part1"><g class="note" data-pitch="60"><path class="ledger" d="M71 83h27"/><text x="76" y="83">&#xE0A2;</text></g></g><g class="part0"><g class="note" data-pitch="64"><text x="76" y="73">&#xE0A2;</text></g></g></g><path class="track part2" d="M100 93 L146 83"/><path class="track part1" d="M100 83 L146 73"/><path class="track part0" d="M100 73 L146 63"/><g class="voicing"><text x="162" y="16" class="chordname">C</text><g class="part2"><g class="note" data-pitch="60"><path class="ledger" d="M149 83h27"/><text x="154" y="83">&#xE0A2;</text></g></g><g class="part1"><g class="note" data-pitch="64"><text x="154" y="73">&#xE0A2;</text></g></g><g class="part0"><g class="note" data-pitch="67"><text x="154" y="63">&#xE0A2;</text></g></g></g><g class="voicing"><text x="240" y="16" class="chordname">Am</text><g class="part2"><g class="note" data-pitch="57"><path class="ledger" d="M227 83h27"/><path class="ledger" d="M227 93h27"/><text x="232" y="93">&#xE0A2;</text></g></g><g class="part1"><g class="note" data-pitch="60"><path class="ledger" d="M227 83h27"/><text x="232" y="83">&#xE0A2;</text></g></g><g class="part0"><g class="note" data-pitch="64"><text x="232" y="73">&#xE0A2;</text></g></g></g><path class="track part2" d="M256 93 L302 98"/><path class="track part1" d="M256 83 L302 83"/><path class="track part0" d="M256 73 L302 73"/><g class="voicing"><text x="318" y="16" class="chordname">C/G</text><g class="part2"><g class="note" data-pitch="55"><path class="ledger" d="M305 83h27"/><path class="ledger" d="M305 93h27"/><text x="310" y="98">&#xE0A2;</text></g></g><g class="part1"><g class="note" data-pitch="60"><path class="ledger" d="M305 83h27"/><text x="310" y="83">&#xE0A2;</text></g></g><g class="part0"><g class="note" data-pitch="64"><text x="310" y="73">&#xE0A2;</text></g></g></g></svg>
+<div class="playing"><button data-pair="0">Am → C</button><button data-pair="1">Am → C/G</button><button data-pair="both">Сравнить подряд</button></div>
+<label class="bass-toggle"><input id="bass-only" type="checkbox"> Только бас</label>
+</div>
+<p>Слева, как на карточках выше, <strong>A–C–E → C–E–G</strong>. Нижний голос идёт от A вверх к C, средний — от C к E, верхний — от E к G. Поднимаются все три.</p>
+<p>Справа <strong>A–C–E → G–C–E</strong>. Два пальца можно оставить на C и E. Двигается только один голос: A опускается на целый тон к G. Такое расположение называется <strong>вторым обращением</strong> аккорда C. Это вариант аранжировки, а не утверждение о том, как сыграно в записи.</p>
 <p>Вернёмся к аккордам наверху. В конце звучит <strong>D → Em</strong>. Бас идёт от D к E на целый тон. Почему при этом кажется, что мы вернулись домой? Один возможный ответ: мы уже несколько раз слышали, как фраза заканчивается на Em, и привыкли ждать его именно здесь.</p>
 <p>А можно ли ещё сильнее намекнуть, что дальше будет Em? Сыграй на клавиатуре <strong>D → E</strong>, а потом <strong>D♯ → E</strong>. Во второй раз ты начинаешь на соседней с E клавише. Между ними всего полтона. Попробуй задержаться на D♯. Хочется ли сделать последний шаг к E?</p>
 <p>Теперь сравни два перехода на клавишах. Сыграй <strong>Bm → Em</strong>, а затем <strong>B → Em</strong>. В первом аккорде меняется одна нота: B–D–F♯ превращается в B–D♯–F♯. Именно этот полутоновый шаг D♯ → E часто помогает заранее услышать, куда движется музыка.</p>
@@ -121,6 +133,7 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
   const chords = Object.fromEntries(scores.map(b=>[b.dataset.chord,b.dataset.midi.split(',').map(Number)]));
   const pitches = g => [...g.querySelectorAll('.note')].map(n=>Number(n.dataset.pitch));
   const endings = all('.resolution');
+  const voicings = all('.voicing');
   const rows = all('.melody');
   const steps = ['Am','C','D','Em'];
   const lines = rows.map(pitches);
@@ -182,6 +195,23 @@ main{max-width:1020px;margin:-56px auto 0;padding:0 4% 4em;position:relative}.de
   };
   $('#play').onclick=()=>listen($('#play'),steps.map(n=>chords[n]),i=>keys[i].classList.add('on'));
   scores.forEach(b=>b.onclick=()=>listen(b,[chords[b.dataset.chord]],()=>b.classList.add('on')));
+  $('#bass-only').onchange=event=>{
+    stop();$('.inversion').classList.toggle('bass',event.target.checked);
+  };
+  for(const button of all('[data-pair]'))button.onclick=()=>{
+    const choice=button.dataset.pair;
+    const columns=choice==='both' ? voicings : voicings.slice(+choice*2,+choice*2+2);
+    const bass=$('#bass-only').checked;
+    const sequence=columns.map(c=>bass?[pitches(c)[0]]:pitches(c));
+    // Silence separates the two takes, so the return to Am is not a third transition.
+    if(choice==='both')sequence.splice(2,0,[]);
+    listen(button,sequence,i=>{
+      if(choice==='both' && i===2)return;
+      const column=columns[i>2?i-1:i];
+      column.classList.add('lit');
+      if(choice==='both')$(`[data-pair="${i<2?0:1}"]`).classList.add('on');
+    },1.26);
+  };
   function light(row,i){row.querySelectorAll('.note')[i].classList.add('lit')}
   all('.solo').forEach((b,r)=>{
     b.onclick=()=>listen(b,lines[r].map(n=>[n]),i=>light(rows[r],i),.94);
