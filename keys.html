@@ -311,15 +311,6 @@ body:not(.chord-room) .mark.sign{background:#f7ca81}
 #authors{width:min(355px,92vw)}#authors h3{font:600 27px/1.1 var(--serif);border-top:1px solid var(--edge);padding-top:19px;margin:16px 0 6px}
 #authors ul{list-style:none;margin:4px 0;padding:0;font:17px/1.5 system-ui,sans-serif}#authors li{padding:4px 0}
 #authors a{display:inline-block;color:var(--gold);text-underline-offset:4px;overflow-wrap:anywhere;padding:7px 0}#authors a:focus-visible{outline:2px solid var(--success);outline-offset:3px}
-/* Keep native select menus, with a consistent inset for their chevrons. */
-#cPanel .harm-select select,#harmony .harm-select select{
-  -webkit-appearance:none;appearance:none;field-sizing:content;
-  flex:none;max-width:100%;padding-inline:14px 33px;
-  background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%3E%3Cpath%20d=%27M1.5%201.75L6%206.25l4.5-4.5%27%20stroke=%27%23865840%27%20stroke-width=%271.65%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%20fill=%27none%27/%3E%3C/svg%3E);
-  background-position:right 13px center;background-size:11px 8px;background-repeat:no-repeat;
-}
-@media(max-width:760px){#cPanel .harm-select select,#harmony .harm-select select{padding-inline:10px 27px;background-position:right 10px center}}
-@media(forced-colors:active){#cPanel .harm-select select,#harmony .harm-select select{appearance:auto;background-image:none;padding-inline:8px}}
 /* Fixed feedback lane above the keys; long answers read below. */
 #cadExplain #cReason{margin:14px auto 0;padding:12px 16px;max-width:76ch;border:1px solid var(--edge);border-radius:12px;background:#080f2073;color:var(--ink);text-align:center}
 #cAgain:disabled{opacity:.5}#cDegrees .solved{background:#854825;color:white}
@@ -575,6 +566,31 @@ header :is(#keyModes,#chordModes){display:grid;grid-template-columns:repeat(2,mi
 #earTask .earActions button:last-child{background:#f5d3a6}
 #earTask .earPreview{font:600 24px/1.2 var(--serif)}
 @media(max-width:440px){#earTask .earSolution{gap:6px;font-size:13px}#earTask .earSolution svg{flex-basis:83px;width:83px}#earTask .earActions button{font-size:14px;padding-inline:8px}}
+#earTask .earHeadline{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;justify-content:center;align-content:center;min-height:54px;line-height:1.1}
+#earTask .earMark{display:inline-flex;align-items:center;gap:.25em;padding:.16em .5em .18em;border:1px solid #9e5a33;border-radius:1em;background:#ffe5ba;color:#562c1c;font:700 .79em/1.15 system-ui;letter-spacing:-.02em}
+#earTask[data-state=correct] .earMark{background:#69331e;color:#fff7e6;border-color:#69331e}
+#earTask .earTick{color:#ffda93;font-family:system-ui}
+#earTask .earName{font-weight:700}
+#earTask .earGuide{display:grid;place-items:center;min-height:2.9em;margin:2px auto 6px;line-height:1.4}
+#earTask[data-state=retry] .earGuide{color:#902e20;font-weight:700}
+#earTask .earSolution strong{font-size:23px}#earTask .earSolution p{font-size:19px;word-spacing:.2em}
+#earTask .earActions button:hover{border-color:#8b4826;box-shadow:inset 0 0 0 1px #8b4826}
+@media(max-width:1050px){#earTask .earHeadline{min-height:2.65em;flex-direction:column}#earTask .earGuide{min-height:4.2em;font-size:15px}}
+@media(max-width:370px){#earTask .earHeadline{font-size:24px}#earTask .earGuide{font-size:14px}}
+/* Keep native select menus, with a consistent inset for their chevrons. */
+#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,dialog select{
+  -webkit-appearance:none;appearance:none;field-sizing:content;
+  flex:none;max-width:100%;padding-inline:14px 33px;
+  background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%3E%3Cpath%20d=%27M1.5%201.75L6%206.25l4.5-4.5%27%20stroke=%27%23865840%27%20stroke-width=%271.65%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%20fill=%27none%27/%3E%3C/svg%3E);
+  background-position:right 13px center;background-size:11px 8px;background-repeat:no-repeat;
+}
+@media(max-width:760px){#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,dialog select{padding-inline:10px 27px;background-position:right 10px center}}
+@media(forced-colors:active){#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,dialog select{appearance:auto;background-image:none;padding-inline:8px}}
+
+dialog select{field-sizing:fixed}
+#earTask select{white-space:nowrap}
+dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%3E%3Cpath%20d=%27M1.5%201.75L6%206.25l4.5-4.5%27%20stroke=%27%23ffda99%27%20stroke-width=%271.65%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%20fill=%27none%27/%3E%3C/svg%3E)}
+@media(forced-colors:active){dialog select{background-image:none}}
 </style>
 </head>
 <body>
@@ -2600,7 +2616,7 @@ const rootNames=['C','D','E','F','G','A','B','D♭','E♭','A♭','B♭','F♯']
 const inversions=['Основной вид','Первое','Второе','Третье'];
 function chord(r,q,i=0){const I=root.Ingredients;if(q!=='aug')return I.voice(I.make(r,q,i));
  const c=I.voice(I.make(r));const fifth=c.notes[2];c.notes[2]=fifth[0]+({'':'♯','♯':'𝄪','♭':''}[fifth.slice(1)]);c.pcs[2]=(c.pcs[2]+1)%12;c.name=r+'aug';return c}
-root.makeChordEar=function({container:box,play,stop=()=>{}}){
+root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
  let kind='',level=0,build=false,extended=false,task,open=false,chosen=false,tip='',last='',pending=[],held=new Set(),struck=[];
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const key='keyroom-ear-v1';let progress={};
@@ -2625,8 +2641,21 @@ root.makeChordEar=function({container:box,play,stop=()=>{}}){
  function draw(){if(!kind)return;box.replaceChildren();const {c,base,q,i}=task,settings=row();
   if(qual())select(settings,'Какие аккорды сравнивать',['Мажор и минор','Четыре трезвучия','Септаккорды','Секунда или кварта','Все виды'],level,v=>{level=v});
   else{select(settings,'Способ ответа',['Узнать на слух','Сыграть'],+build,v=>{build=!!v});select(settings,'Состав',['Трезвучия','Септаккорды'],+extended,v=>{extended=!!v})}
-  box.append(element('h2','',qual()?'Какой аккорд звучит?':playing()?`${base.name} · ${inversions[i]}${i?' обращение':''}`:'Какое обращение звучит?'));
-  box.append(element('p','earGuide',qual()?'Аккорд звучит в основном виде. Сравни интервалы от баса.':playing()?'На экране нажми бас первым. На MIDI можно сыграть весь аккорд сразу.':'Узнай, какая нота в басу. Слушай снизу вверх.'));
+  const label=qual()?Q[q][0]:inversions[i]+(i?' обращение':'');
+  const question=qual()?'Какой аккорд звучит?':playing()?`${base.name} · ${label}`:'Какое обращение звучит?';
+  const correct=open&&tip==='Верно!',retry=!open&&tip==='Попробуй ещё раз.';
+  const title=element('h2','earHeadline');title.setAttribute('aria-live','polite');
+  box.dataset.state=correct?'correct':open?'review':retry?'retry':'question';
+  if(open){
+    const badge=element('span','earMark',correct?'Верно!':'Разбор');
+    if(correct){const icon=element('span','earTick','✓');icon.setAttribute('aria-hidden','true');badge.prepend(icon)}
+    title.append(badge,element('span','earName',label));
+  }else title.textContent=question;
+  box.append(title);
+  const instruction=qual()?'Аккорд звучит в основном виде. Сравни интервалы от баса.':playing()?'На экране нажми бас первым. На MIDI можно сыграть весь аккорд сразу.':'Узнай, какая нота в басу. Слушай снизу вверх.';
+  const feedback=qual()?Q[q][1]:`В басу ${c.notes[0]} — ${['основной тон','терция','квинта','септима'][i]}.`;
+  const guide=element('p','earGuide',open?feedback[0].toUpperCase()+feedback.slice(1):retry?tip:instruction);
+  guide.setAttribute('role','status');box.append(guide);
   const r=row();r.classList.add('earActions');if(!playing()||open)button(r,'▶ Слушать',()=>play(c));
   const stage=element('div','earStage');box.append(stage);
   if(playing()&&!open)stage.append(element('p','earPreview',pending.length?'Выбрано: '+pending.map(x=>root.Practice.notes[x]).join(' · '):'Начни с баса на клавиатуре.'));
@@ -2641,12 +2670,12 @@ root.makeChordEar=function({container:box,play,stop=()=>{}}){
     button(r,'Разбор',()=>{open=true;tip='Разбор';reset();draw();play(c)})
   }else{
     button(r,'Дальше',next);const result=element('div','earSolution');result.innerHTML=root.CadenceMusic.staff(c);
-    const info=element('div');info.append(element('strong','',c.name+' · '+c.notes.join(' ')),element('p','',qual()?Q[q].join(': '):inversions[i]+(i?' обращение':'')+' · в басу '+c.notes[0]+' ('+['основной тон','терция','квинта','септима'][i]+')'));
+    const info=element('div');info.append(element('strong','',c.name),element('p','',c.notes.join('  ')));
     result.append(info);stage.append(result);
   }
-  const [win,total]=stats(),msg=element('p','earResult');msg.append(element('span','',tip||'\u00a0'),element('span','','С первой попытки: '+win+'/'+total));msg.setAttribute('role','status');box.append(msg)
+  const [win,total]=stats();box.append(element('p','earResult','С первой попытки: '+win+'/'+total));onChange();
  }
- return {enter(k){kind=k;next()},leave(){kind='';box.replaceChildren();reset()},resetMidi(){if(kind&&pending.length){tip="";reset();draw()}else reset()},key:press,midi};
+ return {answer:()=>kind&&open?task.c:null,enter(k){kind=k;next()},leave(){kind='';box.replaceChildren();reset()},resetMidi(){if(kind&&pending.length){tip="";reset();draw()}else reset()},key:press,midi};
 };
 })(window);
 
@@ -2822,7 +2851,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{}}){
       $('sendPhrase').hidden=$('cadExplain').hidden=true;
       $('cPanel').classList.remove('cooking','earRow');
       for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.cad===kind));
-      if(!trainer)trainer=root.makeChordEar({container:$('earTask'),stop:cancel,play:chord=>{
+      if(!trainer)trainer=root.makeChordEar({container:$('earTask'),stop:cancel,onChange:paint,play:chord=>{
         if(!ready()||!earTask())return;
         listen([chord],-1,true);
       }});
@@ -2974,9 +3003,15 @@ root.makeChordEar=function({container:box,play,stop=()=>{}}){
     function paint(){
       if($('cRegister'))$('cRegister').textContent=cooking()?'Октава указана относительно нотной записи':getOpts().lowerExamples?'На октаву ниже записи':'По нотам на стане';
       if(earTask()){
-        for(const k of $('board').children){
-          k.disabled=false;k.classList.remove('rootLight','selected','answer','miss');k.setAttribute('aria-pressed','false');
-          const pc=Number(k.dataset.pc);k.firstChild.textContent=getOpts().names&&P.whites.includes(pc)?P.notes[pc]:'';
+        const keys=$('board').children,answer=trainer?.answer();
+        const lights=new Map(answer?tones(answer).map(n=>[(n.midi-60)%keys.length,n]):[]);
+        for(const k of keys){
+          const tone=lights.get(+k.dataset.offset),pc=+k.dataset.pc;
+          k.disabled=false;k.classList.remove('selected','miss');
+          k.classList.toggle('answer',!!tone);
+          k.classList.toggle('rootLight',!!tone&&pc===answer.pcs[0]);
+          k.setAttribute('aria-pressed',String(!!tone));
+          k.firstChild.textContent=tone?pretty(tone.name):getOpts().names&&P.whites.includes(pc)?P.notes[pc]:'';
         }
         return;
       }
@@ -4017,9 +4052,10 @@ window.mountSignatures=function($,pause,resume){
       for(const id of fields[room]||[]){const el=$(id);controls[id]=el.type==='checkbox'?el.checked:el.value}
       try{localStorage.setItem(storage,JSON.stringify({room,baseMode:$(room==='cad'?'cHome':'hKey').dataset.baseMode,mode:active?.dataset.cad||active?.dataset.task||opts.mode,controls}))}catch{}
     }
-    document.addEventListener('click',e=>{if(e.target.closest('header .rooms,header .modes'))store()});
+    // The transfer handler is installed lazily. Wait for its target phase to finish,
+    // even when a trusted user click runs a microtask between listeners.
+    document.addEventListener('click',e=>{if(e.target.closest('header .rooms,header .modes,#toKitchen'))store()});
     document.addEventListener('change',e=>{if(e.target.closest('.harm-select'))store()});
-    $('toKitchen').addEventListener('click',()=>queueMicrotask(store));
   }
   async function boot(){
     updateModes();buildBoard();
