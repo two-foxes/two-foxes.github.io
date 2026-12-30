@@ -178,7 +178,9 @@ body:not(.chord-room) .key.miss{--from:#e43241;--to:#ff7373;--glow:#ff223d99;col
 body:not(.chord-room) .mark.sign{background:#f7ca81}
 
 #cards .chordCard.playedCard,#cards .chordCard.playedCard:hover{background:#ffedc8;border-color:#854825;color:#332034;box-shadow:inset 0 0 0 2px #854825,0 2px 12px #c87c4666}
-.chord-room .key.answer:not(.rootLight){--from:#ecb563;--to:#fff0be;--glow:#ffbb5588}
+/* Цвета на большой клавиатуре показывают роль в аккорде, а не выбор карточки. */
+.chord-room #board .key.answer:not(.rootLight){--from:#27c65e;--to:#85f6a3;--glow:#26f37166;color:#07220f}
+.chord-room #board .key.answer.rootLight{--from:#ffc242;--to:#ffed99;--glow:#ffbb5577;color:#332034}
 .chord-room .key.miss{--from:#e43241;--to:#ff7373;--glow:#ff223d99}
 
 #chordAudio{display:none!important}
@@ -578,19 +580,29 @@ header :is(#keyModes,#chordModes){display:grid;grid-template-columns:repeat(2,mi
 @media(max-width:1050px){#earTask .earHeadline{min-height:2.65em;flex-direction:column}#earTask .earGuide{min-height:4.2em;font-size:15px}}
 @media(max-width:370px){#earTask .earHeadline{font-size:24px}#earTask .earGuide{font-size:14px}}
 /* Keep native select menus, with a consistent inset for their chevrons. */
-#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,dialog select{
+#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,.listeningTools select,dialog select{
   -webkit-appearance:none;appearance:none;field-sizing:content;
   flex:none;max-width:100%;padding-inline:14px 33px;
   background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%3E%3Cpath%20d=%27M1.5%201.75L6%206.25l4.5-4.5%27%20stroke=%27%23865840%27%20stroke-width=%271.65%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%20fill=%27none%27/%3E%3C/svg%3E);
   background-position:right 13px center;background-size:11px 8px;background-repeat:no-repeat;
 }
-@media(max-width:760px){#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,dialog select{padding-inline:10px 27px;background-position:right 10px center}}
-@media(forced-colors:active){#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,dialog select{appearance:auto;background-image:none;padding-inline:8px}}
+@media(max-width:760px){#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,.listeningTools select,dialog select{padding-inline:10px 27px;background-position:right 10px center}}
+@media(forced-colors:active){#cPanel .harm-select select,#harmony .harm-select select,#earPaper #earTask select,.listeningTools select,dialog select{appearance:auto;background-image:none;padding-inline:8px}}
 
 dialog select{field-sizing:fixed}
 #earTask select{white-space:nowrap}
 dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%3E%3Cpath%20d=%27M1.5%201.75L6%206.25l4.5-4.5%27%20stroke=%27%23ffda99%27%20stroke-width=%271.65%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%20fill=%27none%27/%3E%3C/svg%3E)}
 @media(forced-colors:active){dialog select{background-image:none}}
+
+.listeningTools{display:flex;gap:5px;align-items:center;justify-content:center;margin:5px auto;max-width:100%}
+.listeningTools select,#earPaper #earTask .listeningTools select{font:500 14px system-ui;min-width:0;flex:0 1 auto;max-width:calc(100% - 46px);border-radius:16px;padding-block:6px;min-height:42px;color:#44291e;background-color:#fff6e4;border:1px solid #ba855f;cursor:pointer}
+.listeningTools .earStop,#earTask .listeningTools .earStop{min-width:40px;min-height:42px;padding:4px 8px}
+#earTask .earActions .listeningTools{order:3;flex:0 0 100%;margin:0}
+#earTask .earNotes{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:190px;margin:4px auto 0}
+#earTask .earNotes button{font:600 16px system-ui;padding:3px;min-width:38px;min-height:40px;border-radius:12px}
+@media(max-width:450px){#earPaper #earTask .listeningTools select,.listeningTools select{font-size:12px;padding-left:6px}#earTask .earNotes button{min-width:28px;font-size:14px}#earTask .earNotes{gap:2px}}
+
+#cListenMode .earStop,#hListenMode .earStop{border:1px solid #ffda9970;border-radius:50%;color:var(--gold);background:#ffda990b;padding:0;width:42px}#cListenMode .earStop:hover,#hListenMode .earStop:hover{background:#fff2dc22}
 </style>
 </head>
 <body>
@@ -721,7 +733,7 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
     <button id="next" class="primary" hidden>Дальше <svg><use href="#arrow"/></svg></button>
   </div></div>
   <div id="cBar" hidden>
-   <div id="cMessage" role="status"></div>
+   <div id="cMessage" role="status"></div><div id="cListenMode" class="listeningTools" hidden></div>
    <div class="controls">
     <button id="cPlay">▶ Слушать</button><button id="cDirect">Сравнить</button>
     <button id="cHint">Подсказка</button><button id="cAgain">Сбросить</button>
@@ -730,7 +742,7 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
    </div>
   </div>
   <div id="harmBar" hidden>
-   <div id="hStatus" role="status"></div>
+   <div id="hStatus" role="status"></div><div id="hListenMode" class="listeningTools" hidden></div>
    <div class="controls">
    <div id="voices">
     <button id="previousVoicing" aria-label="Предыдущее обращение">‹</button>
@@ -805,7 +817,7 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
  <label class="check"><input id="names" type="checkbox">Подписать белые клавиши</label>
  <p>После ошибки исправь ноту и перейди дальше вручную. В «Все три» после ошибки на любом шаге итог останется для разбора. Когда видна кнопка «Дальше», любая клавиша пианино работает как она и не засчитывается в новом вопросе.</p>
  <p>«Все три»: сначала сыграй знаки (если их нет — до или ля), потом обе тоники по очереди. Красный — ошибка, золотистый — верно. В «Тональностях» красный гаснет при отпускании клавиши. После промаха попробуй ещё раз: правильная нота не показывается заранее. Каждый шаг нужно сыграть правильно. Обе тональности откроются только после третьего шага. В разделе «Аккорды» лад и тоника выбираются над нотами.</p>
- <p>В «Ступенях» найденные ноты остаются фиолетовыми. Красные видны, пока держишь неверные клавиши. Собери все три ноты без лишних — они станут золотистыми.</p>
+ <p>В «Ступенях» найденные ноты остаются фиолетовыми. Красные видны, пока держишь неверные клавиши. Когда аккорд собран, его основной тон подсвечивается жёлтым, остальные ноты — зелёным. В обращениях основной тон остаётся тем же, даже если в басу другая нота.</p>
  <p>В «Ступенях» до ответа нажми «Слушать», чтобы услышать трезвучие без показа нот. Можно повторить. «Подсказка» отдельно покажет ноты. Оба варианта учитываются как помощь.</p>
  <p>В «Ступенях» и «Найти три» эта же пауза действует после чистого ответа. После ошибки — «Дальше» или любая клавиша. В «Подобрать» сыграй и отпусти одну ноту, затем попробуй три аккорда. «Слушать» проигрывает аккорд в браузере, стрелки меняют бас.</p>
  <p>Вспышка прячет знаки, но не торопит с ответом. Повторный показ считается подсказкой.</p>
@@ -1223,7 +1235,64 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
       }
     }
   }
-  root.Practice = {keySample,exampleChord,examplePCM,notes,flats,say,labels,whites,lines,expected,midiEvent,answer,noteName,why};
+  // One listening preference for every ear drill. Do not restart or grade the task.
+  const formats=['Вместе','Арпеджио','Вместе → арпеджио → вместе'];
+  const preference='keyroom-hearing-v1';let hearing=2;
+  try{const x=localStorage.getItem(preference);if(['0','1','2'].includes(x))hearing=+x}catch{}
+  let scoreMode=0;
+  function hearingControl(host,stop,score=false){
+    if(!host||!root.document?.createElement||!host.querySelector)return;
+    let el=host.querySelector('.listeningMode');
+    if(!el){
+      el=document.createElement('select');el.className='listeningMode';el.setAttribute('aria-label','Как слушать аккорды');
+      formats.forEach((s,i)=>el.add(new Option(s,i)));host.append(el);
+
+      const halt=document.createElement('button');halt.type='button';halt.className='earStop';halt.textContent='■';halt.title='Остановить звук';halt.setAttribute('aria-label',halt.title);halt.onclick=stop;host.append(halt);
+    }
+    el.value=String(score?scoreMode:hearing);
+    el.onchange=()=>{stop();if(score){scoreMode=+el.value;return}hearing=+el.value;try{localStorage.setItem(preference,el.value)}catch{}};
+  }
+  // A pass uses a fixed grid, even for a missing chord. Never infer its size from the answer.
+  function hearingFile(rows,opts,mode=hearing,solo=-1){
+    const rate=24000,events=[],grid=[],unit=rows.length>1?.86:1.1;
+    let at=0;
+    function add(j,notes,duration){
+      const end=at+Math.round(rate*duration);grid.push([at,end,j]);
+      if(notes.length)events.push([at,end-at,notes]);at=end;
+    }
+    function pass(split){
+      const N=Math.max(3,...rows.map(a=>a.length)),step=rows.length>1?.36:.54;
+      rows.forEach((notes,j)=>{
+        if(!split)add(j,notes,unit);
+        else for(let i=0;i<N;i++)add(j,i<notes.length?[notes[i]]:[],step);
+      });
+    }
+    const rest=()=>add(-1,[],.32);
+    if(solo>=0){add(0,[rows[0][solo]],.85);rest();pass(false)}
+    else if(mode===2){pass(false);rest();pass(true);rest();pass(false)}
+    else pass(mode===1);
+    const samples=new Float32Array(at),buf=new ArrayBuffer(44+2*at),d=new DataView(buf);
+    for(const [offset,word] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let i=0;i<word.length;i++)d.setUint8(offset+i,word.charCodeAt(i));
+    for(const [offset,v] of [[4,36+2*at],[16,16],[24,rate],[28,rate*2],[40,2*at]])d.setUint32(offset,v,true);
+    for(const [offset,v] of [[20,1],[22,1],[32,2],[34,16]])d.setUint16(offset,v,true);
+    for(const [start,len,notes] of events)exampleChord(samples,rate,start,len,notes,0,false,opts.voiceType);
+    examplePCM(d,samples,rate,opts.exampleVolume);
+    return {file:new Blob([buf],{type:'audio/wav'}),index:t=>grid.find(([,end])=>t*rate<end)?.[2]??-1};
+  }
+  // Bravura text boxes overlap. Use notehead centres, not the top glyph's DOM target.
+  function noteHit(event,wholeStaff=false){
+    const svg=event?.target?.closest?.('svg.miniScore');
+    if(!svg||!event.detail)return -1;
+    const pt=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    let selected=-1,nearest=Infinity;
+    [...svg.querySelectorAll('g[data-pitch]')].forEach((g,i)=>{
+      const note=g.lastElementChild,dx=Math.abs(pt.x-Number(note.getAttribute('x'))-8),dy=Math.abs(pt.y-Number(note.getAttribute('y')));
+      const distance=dy*dy+.25*dx*dx;
+      if((wholeStaff||dx<=13&&dy<=7)&&distance<nearest){nearest=distance;selected=i}
+    });
+    return selected;
+  }
+  root.Practice = {noteHit,hearingControl,hearingFile,get scoreMode(){return scoreMode},get hearing(){return hearing},get hearingLabel(){return formats[hearing]},keySample,exampleChord,examplePCM,notes,flats,say,labels,whites,lines,expected,midiEvent,answer,noteName,why};
 })(typeof window === 'undefined' ? globalThis : window);
 
 </script><script>
@@ -1890,14 +1959,16 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
       const label=blind?'Звуковая подсказка':`${chord.label} · ${chord.tones.map(t=>t.name).join(' – ')}`;
       const status=msg=>{if(id===playId)$(book?'bookStatus':'hStatus').textContent=msg};
       try{
-        wavUrl=URL.createObjectURL(soundFile(chord,!!item?.arp,getOpts().lowerExamples?-12:0));
+        const method=task==='play'&&!item,solo=item?.solo??-1;
+        const transpose=getOpts().lowerExamples?-12:0;
+        wavUrl=URL.createObjectURL((solo>=0||method&&P.hearing!==0)?P.hearingFile([chord.tones.map(n=>n.midi+transpose)],getOpts(),P.hearing,solo).file:soundFile(chord,!!item?.arp,transpose));
         player.onplaying=()=>{
           if(id!==playId)return;
           // Listening never enables the separate visual hint, even on redraw.
           if(book){litRow=item.row;litRow.classList.add('sounding');status(`${label} · ${item.arp?'арпеджио ↑':'вместе'}`);return}
           if(!blind&&$('cards').children[idx]){litRow=$('cards').children[idx];litRow.classList.add('sounding')}
           if(blind)earHint=true;
-          status(`▶ ${label} · ${item?.arp?'арпеджио ↑':'вместе'}`);
+          status(`▶ ${label} · ${solo>=0?'нота → аккорд':method?P.hearingLabel:item?.arp?'арпеджио ↑':'вместе'}`);
         };
         player.onended=()=>{if(id===playId)unlight();status(`${label} · можно повторить`)};
         player.onerror=()=>{if(id===playId)unlight();status('Не удалось открыть WAV · проверь аудиовыход браузера')};
@@ -1939,7 +2010,7 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
         const offset=Number(el.dataset.offset),pc=+el.dataset.pc,hit=actual.has(offset);
         if(task==='find'&&lastTry){
           el.disabled=false;
-          el.classList.remove('rootLight');el.classList.remove('selected');
+          el.classList.toggle('rootLight',hit&&lastTry.ok&&pc===list[idx].pcs[0]);el.classList.remove('selected');
           el.classList.toggle('answer',hit&&lastTry.ok);el.classList.toggle('miss',hit&&!lastTry.ok);
           el.setAttribute('aria-pressed',String(hit));
           el.firstChild.textContent=hit?pitchName(pc):getOpts().names&&P.whites.includes(pc)?P.notes[pc]:'';
@@ -1952,7 +2023,7 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
           el.disabled=false;
           el.classList.toggle('answer',good);el.classList.toggle('miss',bad);
           el.classList.toggle('selected',hit&&!good&&!bad||needed);
-          el.classList.remove('rootLight');el.setAttribute('aria-pressed',String(hit));
+          el.classList.toggle('rootLight',good&&report.ok&&pc===list[idx].pcs[0]);el.setAttribute('aria-pressed',String(hit));
           el.firstChild.textContent=hit||needed?(needed?'+':'')+pitchName(pc):'';
           continue;
         }
@@ -1964,7 +2035,7 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
         el.classList.toggle('selected',(!revealed()||neutral)&&hit);
         el.classList.toggle('miss',!!off);
         el.classList.toggle('answer',good);
-        el.classList.toggle('rootLight',!degreeTask&&!!tone&&tone===v.tones[0]);
+        el.classList.toggle('rootLight',good&&pc===list[idx].pcs[0]);
 
         el.setAttribute('aria-pressed',String(hit||off||(!degreeTask&&!!tone)));
         el.firstChild.textContent=hit||off?pitchName(pc):(!degreeTask&&tone?tone.name:(getOpts().names&&P.whites.includes(pc)?P.notes[pc]:''));
@@ -1987,7 +2058,12 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
           b.setAttribute('aria-label',`Слушать ${a.label}: ${a.tones.map(n=>n.name).join(', ')}`);
           b.innerHTML=`<strong><small aria-hidden="true">▶ </small>${a.label}</strong>${stave(a,melody)}<span>${c.roman} · ${a.tones.map(n=>n.name).join(' ')}</span>`;
           b.title='Сначала вместе, повторно — арпеджио снизу вверх';
-          b.onclick=()=>choose(i,0,true);cards.append(b);
+          if(triad)b.title+=' · Нажми на ноту, чтобы услышать её перед аккордом';
+          b.onclick=e=>{
+            const solo=triad?P.noteHit(e):-1;
+            if(solo>=0){repeatCard=null;hear({solo});return}
+            choose(i,0,true);
+          };cards.append(b);
         });
       }
       if(!v||task==='find'){
@@ -2021,6 +2097,8 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
       $('hStatus').textContent=feedback||(free?'На экране или на инструменте':(triad?'Сыграй вместе или по одной':`Найдено: ${found.size} из 3`));
       if(free&&v&&!preview&&!report)$('hDetail').textContent='Сыграй один из трёх аккордов или нажми ▶ на карточке';
       const blind=triad&&!finished;
+      const modeBar=$('hListenMode');modeBar.hidden=!triad;
+      if(triad)P.hearingControl(modeBar,()=>{mute();$('hStatus').textContent=feedback||'Сыграй вместе или по одной'});
       $('previousVoicing').hidden=$('nextVoicing').hidden=blind;
       $('voices').hidden=!blind&&(!v||(free&&!preview));$('hNext').hidden=!training()||!finished;
       $('assist').hidden=free||finished;
@@ -2639,7 +2717,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
  function midi([status,n,v]){if(!kind||open||!playing())return;const code=status&240;if(code===176&&[120,123].includes(n)){reset();return}
   if(code===144&&v){held.add(n);struck.push(n)}else if((code===128||code===144&&!v)&&held.delete(n)&&!held.size){const notes=struck;struck=[];if(notes.length===1)press(notes[0]);else grade(notes)}}
  function draw(){if(!kind)return;box.replaceChildren();const {c,base,q,i}=task,settings=row();
-  if(qual())select(settings,'Какие аккорды сравнивать',['Мажор и минор','Четыре трезвучия','Септаккорды','Секунда или кварта','Все виды'],level,v=>{level=v});
+  if(qual())select(settings,'Какие аккорды сравнивать',['Мажор и минор','Четыре трезвучия','Септаккорды','sus2, sus4, мажор и минор','Все виды'],level,v=>{level=v});
   else{select(settings,'Способ ответа',['Узнать на слух','Сыграть'],+build,v=>{build=!!v});select(settings,'Состав',['Трезвучия','Септаккорды'],+extended,v=>{extended=!!v})}
   const label=qual()?Q[q][0]:inversions[i]+(i?' обращение':'');
   const question=qual()?'Какой аккорд звучит?':playing()?`${base.name} · ${label}`:'Какое обращение звучит?';
@@ -2657,6 +2735,8 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
   const guide=element('p','earGuide',open?feedback[0].toUpperCase()+feedback.slice(1):retry?tip:instruction);
   guide.setAttribute('role','status');box.append(guide);
   const r=row();r.classList.add('earActions');if(!playing()||open)button(r,'▶ Слушать',()=>play(c));
+  const listening=element('div','listeningTools');r.append(listening);root.Practice.hearingControl(listening,stop);
+  if(playing()&&!open)listening.style.visibility='hidden';
   const stage=element('div','earStage');box.append(stage);
   if(playing()&&!open)stage.append(element('p','earPreview',pending.length?'Выбрано: '+pending.map(x=>root.Practice.notes[x]).join(' · '):'Начни с баса на клавиатуре.'));
   if(!playing()){
@@ -2670,7 +2750,12 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
     button(r,'Разбор',()=>{open=true;tip='Разбор';reset();draw();play(c)})
   }else{
     button(r,'Дальше',next);const result=element('div','earSolution');result.innerHTML=root.CadenceMusic.staff(c);
-    const info=element('div');info.append(element('strong','',c.name),element('p','',c.notes.join('  ')));
+    const info=element('div'),notes=element('div','earNotes');info.append(element('strong','',c.name),notes);
+    c.notes.forEach((name,n)=>{
+      const note=button(notes,name,()=>play(c,n));note.title=`Сначала ${name}, потом весь аккорд`;note.setAttribute('aria-label',note.title);
+    });
+    const svg=result.querySelector('svg');svg.style.cursor='pointer';
+    svg.onclick=e=>{const n=root.Practice.noteHit(e,true);if(n>=0)play(c,n)};
     result.append(info);stage.append(result);
   }
   const [win,total]=stats();box.append(element('p','earResult','С первой попытки: '+win+'/'+total));onChange();
@@ -2714,6 +2799,8 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       return {midi,pc,name,line,sign};
     });
   }
+  // Inversions put the bass first; mark the harmonic root, not the lowest note.
+  const rootPC=c=>c.root?c.pcs[c.notes.indexOf(c.root)]:c.pcs[0];
   const pretty=s=>s.replaceAll('𝄪','♯♯').replaceAll('𝄫','♭♭');
   // Move accidentals into alternating columns. The tonic drill plays the written pitches.
   function staff(c){
@@ -2851,9 +2938,9 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       $('sendPhrase').hidden=$('cadExplain').hidden=true;
       $('cPanel').classList.remove('cooking','earRow');
       for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.cad===kind));
-      if(!trainer)trainer=root.makeChordEar({container:$('earTask'),stop:cancel,onChange:paint,play:chord=>{
+      if(!trainer)trainer=root.makeChordEar({container:$('earTask'),stop:cancel,onChange:paint,play:(chord,solo=-1)=>{
         if(!ready()||!earTask())return;
-        listen([chord],-1,true);
+        listen([chord],-1,true,false,null,0,true,solo);
       }});
       trainerActive=true;trainer.enter(kind);paint();return true;
     }
@@ -2915,14 +3002,16 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
         if(el===button)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');
       }
     }
-    function listen(chords,index=-1,comparison=false,arp=false,prefix=null,startAt=0){
+    function listen(chords,index=-1,comparison=false,arp=false,prefix=null,startAt=0,study=false,solo=-1){
       cancel();error='';
       const beat=cooking()?60/kitchen.bpm:seconds;
-      const token=url=URL.createObjectURL(wave(chords,getOpts().exampleVolume,cooking()?0:getOpts().lowerExamples?-12:0,arp,getOpts().voiceType,prefix?prefix.length-1:-1,beat));let lastLit=-2;
+      const method=earTask()||studyMode()?P.hearing:P.scoreMode;
+      const studyAudio=study&&(solo>=0||method!==0)?P.hearingFile(pulses(chords,getOpts().lowerExamples?-12:0),getOpts(),method,solo):null;
+      const token=url=URL.createObjectURL(studyAudio?.file||wave(chords,getOpts().exampleVolume,cooking()?0:getOpts().lowerExamples?-12:0,arp,getOpts().voiceType,prefix?prefix.length-1:-1,beat));let lastLit=-2;
       function tick(){
         if(token!==url)return;
         cancelAnimationFrame(frame);
-        const k=arp?0:Math.floor(player.currentTime/beat);
+        const k=studyAudio?studyAudio.index(player.currentTime):arp?0:Math.floor(player.currentTime/beat);
         const ix=prefix?(k<prefix.length?prefix[k]:k-prefix.length):index>=0?index:k+startAt;
         const light=((!ear()||done)&&!comparison&&(!context()||done)&&chords[k])?ix:-1;
         if(focus===(light<0?null:chords[k])&&light===lastLit){if(!player.paused)frame=requestAnimationFrame(tick);return}
@@ -3009,7 +3098,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
           const tone=lights.get(+k.dataset.offset),pc=+k.dataset.pc;
           k.disabled=false;k.classList.remove('selected','miss');
           k.classList.toggle('answer',!!tone);
-          k.classList.toggle('rootLight',!!tone&&pc===answer.pcs[0]);
+          k.classList.toggle('rootLight',!!tone&&pc===rootPC(answer));
           k.setAttribute('aria-pressed',String(!!tone));
           k.firstChild.textContent=tone?pretty(tone.name):getOpts().names&&P.whites.includes(pc)?P.notes[pc]:'';
         }
@@ -3027,7 +3116,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
         const slot=slots.get(pc),struck=(positions.get(pc)??slot)%keys.length;
         const active=display?slot===pos:done?!lab()&&wanted.includes(pc)&&(shown?slot:struck)===pos:got.has(pc)&&struck===pos;
         key.disabled=false;
-        key.classList.toggle('rootLight',!!display&&active&&display.pcs[0]===pc);
+        key.classList.toggle('rootLight',active&&!!(display||done)&&pc===rootPC(chord));
         key.classList.toggle('selected',!focus&&!done&&active);
         key.classList.toggle('answer',!!(focus||done)&&active);
         key.classList.toggle('miss',!focus&&!done&&red.has(pos));
@@ -3047,7 +3136,10 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       b.innerHTML=`<small>${caption}</small><strong>${pretty(ch.name)}</strong>${staff(ch)}<span>${text}</span>`;
       b.setAttribute('aria-label',`Слушать: ${caption}, ${pretty(ch.name)}, ${text}`);
       b.title='Сначала вместе, повторно — арпеджио снизу вверх';
-      b.onclick=()=>{
+      if(done)b.title+=' · Нажми на ноту, чтобы услышать её перед аккордом';
+      b.onclick=e=>{
+        const solo=done?P.noteHit(e):-1;
+        if(solo>=0){repeatCard=null;inspect(ch,b);listen([ch],i,false,false,null,0,true,solo);paint();return}
         const arp=repeatCard===b;
         repeatCard=arp?null:b;
         if(done)inspect(ch,b);
@@ -3073,6 +3165,8 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       $('cPanel').classList.toggle('earRow',context()&&!bridge());
       if(cooking())kitchen.draw();
       const goal=cooking()?kitchen.index:6;
+      const modeBar=$('cListenMode');modeBar.hidden=lab();
+      if(!modeBar.hidden)P.hearingControl(modeBar,()=>{cancel();paint()},!studyMode());
       $('cDirect').hidden=!context()||!done;
       $('cDirect').textContent='Без подготовки';
       $('cPlay').textContent=lab()?'▶ Повторить':done||context()?'▶ Фраза':kind==='fill'?'▶ С пропуском':'▶ Слушать';
@@ -3124,7 +3218,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       }else if(ear()&&!done){
         const b=document.createElement('button');b.type='button';b.className='cEar';b.textContent=kind==='build'?'▶ Слушать тонику':'▶ Слушать без нот';b.onclick=playQuestion;area.append(b);
       }else if(context()&&!bridge()&&!done){
-        const b=document.createElement('button');b.type='button';b.className='cEar';b.textContent='▶  Дом   ·   ?   ·   Дом';b.onclick=()=>listen(seq);area.append(b);
+        const b=document.createElement('button');b.type='button';b.className='cEar';b.textContent='▶  Дом   ·   ?   ·   Дом';b.onclick=()=>studyPlay(seq);area.append(b);
       }else{
         const printed=audible();
         const tonic=home().I.roman;
@@ -3188,7 +3282,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
         hinted=true;cancel();feedback=error='';draw();
         if(context()){
           // In the ear drill replay just the local cadence, without revealing its notes.
-          if(!bridge())listen(seq.slice(4,7));
+          if(!bridge())studyPlay(seq.slice(4,7));
           $('cReason').scrollIntoView({block:'nearest'});
         }
         return;
@@ -3248,12 +3342,14 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
     $('cMode').onchange=()=>{mix.changeMode();homeChanged()};$('cHome').onchange=()=>{mix.changeKey();homeChanged()};
     $('cMixRange').onchange=prepare;
     for(const id of ['cLimit','cGap','cLead','cJourney','cDirection','cEar','cBuild','cPattern','cApproach'])$(id).onchange=prepare;
+    function studyMode(){return !lab()&&(ear()||context()&&!bridge())}
+    function studyPlay(chords,index=-1,comparison=false){listen(chords,index,comparison,false,null,0,!lab())}
     function playQuestion(){
       inspect();repeatCard=null;
-      if(ear()&&reverse()&&!done){listen([home().I,item.ch],-1,true);return}
-      if(seven()&&!done&&!reverse()){listen([home().I],-1,true);return}
-      if(lead()&&!done){listen(seq.slice(0,2));return}
-      if(!done&&!local()&&!seven()&&kind!=='fill'){const pos=1-missing();listen([seq[pos]],pos)}else listen(audible());
+      if(ear()&&reverse()&&!done){studyPlay([home().I,item.ch],-1,true);return}
+      if(seven()&&!done&&!reverse()){studyPlay([home().I],-1,true);return}
+      if(lead()&&!done){studyPlay(seq.slice(0,2));return}
+      if(!done&&!local()&&!seven()&&kind!=='fill'){const pos=1-missing();studyPlay([seq[pos]],pos)}else studyPlay(audible());
     }
     $('toKitchen').onclick=()=>{
       if(!done||lab())return;
@@ -3271,7 +3367,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       message();paint();
     };
     $('cPlay').onclick=playQuestion;
-    $('cDirect').onclick=()=>listen(phrase(home(),item.target,'direct'),-1,true);
+    $('cDirect').onclick=()=>studyPlay(phrase(home(),item.target,'direct'),-1,true);
     $('cAgain').onclick=()=>{cancel();got.clear();positions.clear();wrong.clear();feedback=error='';draw()};
     $('cHint').onclick=()=>act('hint');
     // One WAV from the user gesture. Map the answer back to its card before replaying from slot 0.
@@ -3356,6 +3452,9 @@ window.showLesson=function($,opts){
   if(cad&&!solo&&cad!=='lab')lessons[cad][3]+=' «Разбор» сначала играет ответ, затем фразу слева направо. Если ответ — первый аккорд, он звучит один раз. После ответа нажми карточку: её ноты останутся на клавиатуре. «Фраза» или Esc вернут ответ. Esc останавливает звук.';
   if(['play','find'].includes(task)||['seven','context'].includes(cad))lessons[task||cad][1].push('Вместо тональности выбери «⚄ Любая», вместо лада — «⚄ Любой лад» или включи оба. Вверху показан дом текущего задания. Ограничение знаков относится к случайной тональности. Если меняется только лад, высота тоники сохраняется.');
   if(cad==='root')lessons.root[3]+=' После «Дальше» новый вопрос звучит сразу. «Слушать» повторяет его без тоники.';
+  if(task==='play'||cad&&cad!=='lab')lessons[task||cad][1].push('В слуховом задании выбери, как слушать: вместе, арпеджио снизу вверх или вместе → арпеджио → вместе. Для оборота каждый проход охватывает всю фразу. Пропуск остаётся тихим.');
+  if(!solo&&(task==='play'||cad&&cad!=='lab'))lessons[task||cad][1].push('После ответа нажми на ноту на стане. Ты услышишь её отдельно, а затем весь аккорд.');
+  if(solo)lessons[cad][1].push('После ответа нажми на ноту на стане или на её букву. Она прозвучит отдельно, затем в составе аккорда. Попробуй продолжить её голосом.');
   const [idea,steps,example,note]=lessons[mode||task||cad];
   $('lessonTitle').textContent=active.textContent.trim()+' · Как заниматься?';
   $('lessonIdea').textContent=idea;
