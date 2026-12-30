@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>До дома · Астра</title>
+<style>
+*{box-sizing:border-box}body{background:#101c2d;color:#f8eedc;margin:0;font:18px/1.55 system-ui}main{margin:auto;max-width:40rem;padding:clamp(18px,5vw,40px)}h1{font:normal clamp(46px,9vw,75px)/1.1 Georgia,serif;margin:.2em 0;color:#ffdb98}audio{display:block;width:100%;margin:1rem 0}svg{display:block;width:100%;border-radius:18px;background:#162942}a,summary,b{color:#ffda92}summary{cursor:pointer;padding:.6em 0}details{border-top:1px solid #47617d;margin:1.5em auto}small,#cue{font-size:16px;color:#c9dcec}#cue{text-align:center;min-height:2.9em;margin:.65em 0}#cue.sing{color:#ffdc89;font-weight:bold}#window{transition:fill .2s}a:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid gold;outline-offset:5px}
+</style><main><small>Астра · Этюд для двух голосов · 0:24</small><h1>До дома</h1>
+<svg viewBox="0 0 600 165" role="img" aria-label="Две тропинки ведут к домику с освещённым окном"><circle cx="92" cy="52" r="23" fill="#ffe3ae"/><g fill="#d3e7ff"><circle cx="167" cy="55" r="2"/><circle cx="247" cy="20" r="1.6"/><circle cx="42" cy="82" r="1.4"/><circle cx="370" cy="32" r="2"/><circle cx="547" cy="39" r="1.4"/></g><path fill="#436280" d="M0 100Q87 65 216 105T600 68V165H0Z"/><path fill="#98b3cf" d="M0 123Q225 99 393 110T600 104V165H0Z"/><path fill="#2b3046" d="M422 109V71L455 42L489 71V109Z"/><path stroke="#ece5d9" stroke-width="7" fill="none" d="M412 76L455 39L500 76"/><path id="window" fill="#fad79e" d="M444 75h22v23h-22Z"/><path stroke="#432934" stroke-width="2" d="M455 73v27m-13-13h26"/><path fill="none" stroke="#fff3d9" stroke-width="5" d="M54 169C126 129 391 155 456 108M532 169Q543 139 456 108"/></svg>
+<p>Сначала инструмент сыграет две ноты. Когда первая повторится, <b>спой в паузе вторую</b>. Тяни её, пока инструмент не подхватит тебя. Можно в своей октаве.</p>
+<audio controls preload="metadata" src="two-ways.wav"></audio><p id="cue">Вступай на 0:07,5 и 0:19,5. Микрофон не нужен.</p>
+<details><summary>Какими дорогами мы шли?</summary><p>Первая дорога — от соль до до вверх на чистую кварту. Вторая — от си до до на полтона. В до мажоре это два голоса доминантсептаккорда G7. Здесь они прозвучали по очереди, без сопровождения.</p><p>Мне интересно, одинаково ли легко найти голосом одну и ту же ноту после широкого шага и после маленького. Звук до во всех четырёх местах один и тот же.</p></details>
+<a href="../#miniatures">← Две лисы</a></main>
+<script>
+const audio=document.querySelector('audio'),cue=document.querySelector('#cue'),win=document.querySelector('#window'),intro=cue.textContent;let frame;
+function show(){cancelAnimationFrame(frame);const live=!audio.paused&&!audio.ended,t=audio.currentTime%12,part=t<3?0:t<6?1:t<7.5?2:t<9?3:t<10.5?4:5;
+const label=live?['Слушай две ноты','Запомни вторую','Первая снова. Приготовься…','Вступай и тяни звук','Теперь вместе',''][part]:intro;
+if(label!==cue.textContent)cue.textContent=label;cue.classList.toggle('sing',live&&part===3);win.setAttribute('fill',live&&part===3?'#fffbea':'#fad79e');if(live)frame=requestAnimationFrame(show)}
+for(const e of ['playing','pause','seeked','ended'])audio.addEventListener(e,show);
+</script></html>
