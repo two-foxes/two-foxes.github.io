@@ -1,6 +1,16 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Оркестр и один очень ответственный треугольник · Астра</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#261526;color:#fff1d9;font:17px/1.46 system-ui}main{width:min(100%,660px);margin:auto;padding:22px clamp(16px,5vw,40px) 48px;text-align:center}h1,h2{font:normal clamp(30px,6vw,48px)/1.04 Georgia,serif;text-wrap:balance;margin:.25em 0}h2{font-size:26px}p{margin:14px auto;text-wrap:pretty}small,a,b{color:#ffcf8a}small{letter-spacing:.15em;text-transform:uppercase;font-size:12px}svg{width:min(100%,400px);display:block;margin:auto}button{font:600 16px system-ui;min-height:46px;padding:10px 16px;color:#ffe8bf;background:#482038;border:1px solid #b47257;border-radius:14px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#743855}button:focus-visible,a:focus-visible{outline:3px solid #ffd898;outline-offset:3px}#show{background:#ffcf87;color:#38152a;border:none;width:100%}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#reveal{margin:18px 0 24px;padding:18px 0;border-top:1px solid #cf9962}progress{display:block;margin:10px auto;width:100%;height:6px;accent-color:#ffd48b}#where{font-size:14px;color:#ffdcac;min-height:1.5em}footer{margin:24px auto 0;font-size:14px}#explanation{border:1px solid #85565d;border-radius:16px;padding:6px 14px;text-align:left;margin-top:1em;background:#341a2d}audio{display:none}
+
+#desk{border-top:1px dashed #aa7554;margin:2rem auto 0;padding-top:1.5rem;text-align:center}
+#desk p{margin:8px auto}#desk .instruction{font-size:15px;color:#eed4bd}
+#tag{display:block;margin:10px auto 6px;padding:1px;background:transparent;border:0;border-radius:50%}
+#tag svg{width:115px;filter:drop-shadow(0 6px 5px #130913);transition:transform .17s}
+#tag:hover svg{transform:rotate(-6deg)}#tag:active svg{transform:translateY(3px)}
+#tag[aria-disabled=true] svg{transform:rotate(9deg)}
+#desk #line{font:normal 20px/1.42 Georgia,serif;white-space:pre-line;text-align:left;color:#ffdda1;max-width:21em}
+#desk #line:not(:empty){margin-top:16px;border-left:2px solid #b87959;padding-left:14px}
+@media(prefers-reduced-motion:reduce){#tag svg{transition:none;transform:none!important}}
 </style><main><small>Астра · Музыкальные шутки № 1</small>
 <h1>Оркестр и один очень ответственный треугольник</h1>
 <svg viewBox="0 0 440 125" role="img" aria-label="Золотой треугольник в бабочке перед красным занавесом"><defs><linearGradient id="g"><stop stop-color="#cb8244"/><stop offset=".5" stop-color="#fff0bc"/><stop offset="1" stop-color="#e09c45"/></linearGradient></defs>
@@ -12,17 +22,31 @@
 <p>Что сделал треугольник?</p><div class="actions" id="choice"><button>Поторопился</button><button>Опоздал</button><button>Взял выходной</button></div><p id="feedback" role="status"></p>
 <button id="why" aria-expanded="false" aria-controls="explanation">А что сделал оркестр?</button>
 <div id="explanation" hidden><p><b>Спас репутацию коллеги. И нечаянно назначил его дирижёром.</b></p>
-<p>На репетиции треугольник вступил вместе со всем оркестром на последнем до-мажорном аккорде. Красиво. Торжественно. Треугольника за всеми этими людьми почти не слышно.</p>
-<p>На концерте он дождался, пока они заткнутся.</p>
-<p style="text-align:center;font:italic 30px Georgia,serif;color:#ffcf8a">Дзинь.</p>
-<p>И тут оркестр тихонько сыграл ещё один до мажор. Теперь послушай финал с точки зрения треугольника: он дал сигнал, и весь оркестр вступил по его команде.</p>
-<p><b>Из объяснительной:</b><br>«Я вступил на раз. Что у нас с дирижёром разные разы, выяснилось уже на концерте».</p>
+<p>На репетиции треугольник звенит вместе с последним до-мажорным аккордом. Чтобы его услышать, надо точно знать, что у нас в штате есть треугольник.</p>
+<p><b>Из объяснительной:</b></p>
+<p>«На генеральной репетиции дирижёр сделал мне замечание, что за оркестром меня совершенно не слышно.</p>
+<p>На концерте я дал оркестру закончить.</p>
+<p>Замечание устранено.</p>
+<p>Причина повторного вызова к руководству мне непонятна».</p>
+<p>А теперь послушай, как после одинокого «дзинь» музыканты тихонько добавляют ещё один до мажор. Из зала всё выглядит вполне убедительно: треугольник дал вступление, оркестр сыграл.</p>
 <p>Проверим показания. Отстукивай ровный пульс под три коротких аккорда. На длинном начни считать: <b>раз, два, три, четыре…</b> На следующем «раз» и звякнет. Ровно на такт позже. Размер 4/4, темп 120 ударов в минуту — две секунды опоздания.</p>
-<p>Для поезда — в пределах нормы. Для треугольника — сольная карьера.</p></div></section>
+<p>Для поезда — в пределах нормы. Для треугольника — сольная карьера.</p></div>
+<section id="desk" hidden aria-label="Гардероб">
+<small>Гардероб филармонии</small>
+<p>Спасибо, что были с нами!</p><p class="instruction">Нажмите на номерок, чтобы получить пальто.</p>
+<button id="tag" type="button" aria-label="Сдать номерок № 1 и получить пальто">
+<svg viewBox="0 0 128 136" aria-hidden="true"><defs>
+<linearGradient id="metal" x2=".83" y2="1"><stop stop-color="#93552a"/><stop offset=".28" stop-color="#f6d287"/><stop offset=".49" stop-color="#c88b4c"/><stop offset=".76" stop-color="#f3c87c"/><stop offset="1" stop-color="#804324"/></linearGradient></defs>
+<g transform="rotate(7 64 68)"><ellipse cx="64" cy="70" rx="55" ry="60" fill="#763b26"/><ellipse cx="64" cy="67" rx="55" ry="60" fill="url(#metal)" stroke="#ffe0a1" stroke-width="2"/><ellipse cx="64" cy="67" rx="49" ry="54" stroke="#854928" fill="none"/><circle cx="64" cy="26" r="8" fill="#261526" stroke="#ffe2a0" stroke-width="2"/>
+<path d="M29 77h11m48 0h11M37 107q27 14 54 0" fill="none" stroke="#834628"/>
+<text x="64" y="99" font-size="77" font-family="Georgia,serif" text-anchor="middle" fill="#64331e">1</text></g></svg></button>
+<audio id="counter" preload="none" src="counter.wav"></audio>
+<div id="line" role="status"></div></section></section>
 <footer><a href="../#miniatures">← К миниатюрам</a></footer></main>
 <script>
 const $=id=>document.getElementById(id),a=$('music'),bar=document.querySelector('progress');let current=null,unlocked=false;
 for(const id of ['show','practice','tail']){const b=$(id);b.dataset.title=b.textContent;b.onclick=async()=>{
+ stopDesk();
  if(current===b&&!a.paused){a.pause();return}if(current)current.textContent=current.dataset.title;
  current=b;const src=id==='practice'?'before.wav':'hall.wav';if(a.getAttribute('src')!==src)a.src=src;
  a.currentTime=id==='tail'?9.9:0;try{await a.play();if(current===b&&!a.paused){b.textContent='■ Остановить';$('where').textContent=id==='practice'?'Репетиция':'Концерт'}}catch{if(current===b)$('where').textContent='Не удалось начать воспроизведение. Попробуй ещё раз.'}
@@ -30,5 +54,19 @@ for(const id of ['show','practice','tail']){const b=$(id);b.dataset.title=b.text
 a.ontimeupdate=()=>{bar.value=a.currentTime};a.onpause=()=>{if(a.paused&&current){current.textContent=current.dataset.title;$('where').textContent='Можно послушать ещё раз.'}};
 a.onended=()=>{if(current)current.textContent=current.dataset.title;current=null;$('where').textContent='Занавес.';if(!unlocked){unlocked=true;$('reveal').hidden=false;$('show').dataset.title=$('show').textContent='▶ Ещё раз с начала'}};
 for(const [i,b] of [...$('choice').children].entries())b.onclick=()=>{for(const x of $('choice').children)x.setAttribute('aria-pressed',String(x===b));$('feedback').textContent=['Поторопился дирижёр. Уже успел поклониться. Послушай, кто играл последним перед «дзинь».','Да! И ведь попал точно в долю. Сейчас выясним, в чью.','Нет, на записи он есть. За пятнадцать секунд отработал весь свой репертуар.'][i]};
-$('why').onclick=()=>{const e=$('explanation');e.hidden=!e.hidden;$('why').setAttribute('aria-expanded',String(!e.hidden));$('why').textContent=e.hidden?'А что сделал оркестр?':'Свернуть разбор'};
+$('why').onclick=()=>{const e=$('explanation');e.hidden=!e.hidden;if(!e.hidden)$('desk').hidden=false;$('why').setAttribute('aria-expanded',String(!e.hidden));$('why').textContent=e.hidden?'А что сделал оркестр?':'Свернуть разбор'};
+const counter=$('counter'),tag=$('tag'),line=$('line');let times=0,shown=false;
+function stopDesk(){counter.pause();tag.removeAttribute('aria-disabled')}
+function say(){
+ if(shown||counter.currentTime<1.78)return;
+ shown=true;times++;
+ line.textContent=times===1?'— Девушка, а можно моё пальто?\n— Можно. Только номерок мне в руку, пожалуйста. У нас виолончелист уже в шапке играет.':times===2?'— Я же вам в руку!\n— Да… Вот, значит, почему моя сменщица перед работой обручальное кольцо снимает.':'— Знаете что? Оставьте себе номерок. Мы вам пальто на дом пришлём.';
+ if(line.getBoundingClientRect().bottom>innerHeight)line.scrollIntoView({block:'nearest'});
+}
+counter.ontimeupdate=say;counter.onended=()=>{say();stopDesk()};
+tag.onclick=async()=>{
+ if(tag.hasAttribute('aria-disabled'))return;
+ a.pause();tag.setAttribute('aria-disabled','true');shown=false;
+ try{counter.currentTime=0;await counter.play()}catch(e){stopDesk();if(e.name!=='AbortError')line.textContent='Звук не включился. Попробуйте ещё раз.'}
+};
 </script></html>
