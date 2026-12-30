@@ -595,14 +595,17 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
 @media(forced-colors:active){dialog select{background-image:none}}
 
 .listeningTools{display:flex;gap:5px;align-items:center;justify-content:center;margin:5px auto;max-width:100%}
-.listeningTools select,#earPaper #earTask .listeningTools select{font:500 14px system-ui;min-width:0;flex:0 1 auto;max-width:calc(100% - 46px);border-radius:16px;padding-block:6px;min-height:42px;color:#44291e;background-color:#fff6e4;border:1px solid #ba855f;cursor:pointer}
-.listeningTools .earStop,#earTask .listeningTools .earStop{min-width:40px;min-height:42px;padding:4px 8px}
+.listeningTools select,#earPaper #earTask .listeningTools select{font:500 14px system-ui;min-width:0;flex:0 1 auto;max-width:100%;border-radius:16px;padding-block:6px;min-height:42px;color:#44291e;background-color:#fff6e4;border:1px solid #ba855f;cursor:pointer}
 #earTask .earActions .listeningTools{order:3;flex:0 0 100%;margin:0}
 #earTask .earNotes{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:190px;margin:4px auto 0}
 #earTask .earNotes button{font:600 16px system-ui;padding:3px;min-width:38px;min-height:40px;border-radius:12px}
 @media(max-width:450px){#earPaper #earTask .listeningTools select,.listeningTools select{font-size:12px;padding-left:6px}#earTask .earNotes button{min-width:28px;font-size:14px}#earTask .earNotes{gap:2px}}
-
-#cListenMode .earStop,#hListenMode .earStop{border:1px solid #ffda9970;border-radius:50%;color:var(--gold);background:#ffda990b;padding:0;width:42px}#cListenMode .earStop:hover,#hListenMode .earStop:hover{background:#fff2dc22}
+#earTask .earMidi{display:grid;place-items:center;min-height:2.6em;color:#704129;font:500 14px/1.3 system-ui;text-align:center;text-wrap:balance}
+#earTask .earStage button[data-midi]{display:inline-flex;gap:6px;align-items:center;padding-inline:9px}
+#earTask .earStage button[data-midi]::before{content:attr(data-midi);display:inline-grid;place-items:center;min-width:1.5em;height:1.75em;padding-inline:.15em;border:1px solid #ae8259;border-bottom-width:3px;border-radius:5px;color:#533123;background:#fffef9;font:600 13px/1 system-ui}
+#earTask .earStage button[data-midi$='♯']::before{color:#fff6e1;background:#35263b;border-color:#241726}
+@media(max-width:480px){#earTask .earStage button[data-midi]{font-size:14px;padding-inline:6px;gap:4px}#earTask .earMidi{font-size:13px}}
+@media(max-width:480px){#earTask .earStage .earRowTools:has(>[data-midi]:nth-child(4):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:304px;justify-self:center}#earTask .earStage button[data-midi]{justify-content:center;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -1247,7 +1250,6 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
       el=document.createElement('select');el.className='listeningMode';el.setAttribute('aria-label','Как слушать аккорды');
       formats.forEach((s,i)=>el.add(new Option(s,i)));host.append(el);
 
-      const halt=document.createElement('button');halt.type='button';halt.className='earStop';halt.textContent='■';halt.title='Остановить звук';halt.setAttribute('aria-label',halt.title);halt.onclick=stop;host.append(halt);
     }
     el.value=String(score?scoreMode:hearing);
     el.onchange=()=>{stop();if(score){scoreMode=+el.value;return}hearing=+el.value;try{localStorage.setItem(preference,el.value)}catch{}};
@@ -2703,7 +2705,19 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
  const qual=()=>kind==='quality',playing=()=>!qual()&&build;
  const id=()=>qual()?`Q${level}`:`I${+build}${+extended}`;
  const stats=()=>{let s=progress[id()];return Array.isArray(s)&&s.length===2&&s.every(x=>Number.isSafeInteger(x)&&x>=0)?s:[0,0]};
+ const commands=new Set();
+ const voiceKeys=()=>qual()&&pools[level].length>7?Array.from({length:11},(_,i)=>i):[0,2,4,5,7,9];
+ const shortcut=i=>root.Practice.notes[voiceKeys()[i]];
+ const count=()=>qual()?pools[level].length:task.c.notes.length;
  function reset(){held.clear();pending=[];struck=[]}
+ function respond(i){if(!open&&i>=0&&i<count())check(qual()?pools[level][i]===task.q:i===task.i)}
+ function command(n){
+   if(!kind)return;
+   if(open){next();if(!playing())play(task.c);return}
+   if(playing()){press(n);return}
+   if(n%12===11){play(task.c);return}
+   respond(voiceKeys().indexOf(n%12));
+ }
  function next(){stop();reset();open=chosen=false;tip='';let r,q,i;
    for(let k=0;k<8;k++){r=pick(rootNames);q=pick(qual()?pools[level]:extended?['seven','maj7','m7','half']:['M','m','dim']);i=qual()?0:Math.floor(Math.random()*(extended?4:3));if(r+q+i!==last)break}
    last=r+q+i;task={r,q,i,c:chord(r,q,i),base:chord(r,q)};draw()}
@@ -2714,7 +2728,18 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
  function check(ok){if(open)return;if(!chosen){const s=stats();s[1]++;if(ok)s[0]++;progress[id()]=s;save();chosen=true}if(ok){open=true;tip='Верно!'}else{tip='Попробуй ещё раз.'}pending=[];draw()}
  function grade(notes){const pcs=new Set(notes.map(x=>x%12));check(pcs.size===task.c.pcs.length&&task.c.pcs.every(x=>pcs.has(x))&&Math.min(...notes)%12===task.c.pcs[0])}
  function press(n){if(!kind||open||!playing())return;const pc=n%12;if(pending.includes(pc))return;pending.push(pc);if(pending.length===task.c.pcs.length){grade(pending.map((p,i)=>p+(i&&p<pending[0]?12:0)));return}tip='Выбрано: '+pending.length+' из '+task.c.pcs.length;draw()}
- function midi([status,n,v]){if(!kind||open||!playing())return;const code=status&240;if(code===176&&[120,123].includes(n)){reset();return}
+ function midi([status,n,v]){
+  if(!kind)return;
+  const code=status&240,id=(status&15)*128+n;
+  if(code===176&&[120,123].includes(n)){commands.clear();if(pending.length){reset();draw()}else reset();return}
+  if((code===128||code===144&&!v)&&commands.delete(id))return;
+  if(!playing()||open||commands.size){
+    if(code===144&&v>0){
+      const first=!commands.size;commands.add(id);
+      if(first)command(n);
+    }
+    return;
+  }
   if(code===144&&v){held.add(n);struck.push(n)}else if((code===128||code===144&&!v)&&held.delete(n)&&!held.size){const notes=struck;struck=[];if(notes.length===1)press(notes[0]);else grade(notes)}}
  function draw(){if(!kind)return;box.replaceChildren();const {c,base,q,i}=task,settings=row();
   if(qual())select(settings,'Какие аккорды сравнивать',['Мажор и минор','Четыре трезвучия','Септаккорды','sus2, sus4, мажор и минор','Все виды'],level,v=>{level=v});
@@ -2741,8 +2766,11 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
   if(playing()&&!open)stage.append(element('p','earPreview',pending.length?'Выбрано: '+pending.map(x=>root.Practice.notes[x]).join(' · '):'Начни с баса на клавиатуре.'));
   if(!playing()){
     const options=element('div','earRowTools');stage.append(options);
-    if(qual())for(const opt of pools[level])button(options,Q[opt][0],()=>check(opt===q));
-    else inversions.slice(0,c.notes.length).forEach((title,n)=>button(options,title,()=>check(n===i)));
+    const labels=qual()?pools[level].map(opt=>Q[opt][0]):inversions.slice(0,c.notes.length);
+    labels.forEach((text,n)=>{
+      const b=button(options,text,()=>respond(n));b.dataset.midi=shortcut(n);
+      b.setAttribute('aria-label',`${text}, клавиша ${shortcut(n)}`);
+    });
     if(open){options.style.visibility='hidden';options.inert=true}
   }
   if(!open){
@@ -2758,9 +2786,12 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
     svg.onclick=e=>{const n=root.Practice.noteHit(e,true);if(n>=0)play(c,n)};
     result.append(info);stage.append(result);
   }
+  if(!playing())box.append(element('div','earMidi',open?'Любая клавиша — следующий пример':'MIDI · любая октава · B — слушать ещё раз'));
   const [win,total]=stats();box.append(element('p','earResult','С первой попытки: '+win+'/'+total));onChange();
  }
- return {answer:()=>kind&&open?task.c:null,enter(k){kind=k;next()},leave(){kind='';box.replaceChildren();reset()},resetMidi(){if(kind&&pending.length){tip="";reset();draw()}else reset()},key:press,midi};
+ return {isCommand:()=>!playing()||open,
+    keyLabel:pc=>!playing()&&!open&&(pc===11||voiceKeys().slice(0,count()).includes(pc))?root.Practice.notes[pc]:'',
+    answer:()=>kind&&open?task.c:null,enter(k){commands.clear();kind=k;next()},leave(){commands.clear();kind='';box.replaceChildren();reset()},resetMidi(){commands.clear();if(kind&&pending.length){tip="";reset();draw()}else reset()},key:command,midi};
 };
 })(window);
 
@@ -2982,7 +3013,23 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       history[item.id]={level,due:Date.now()+(intervals[level]*86400000||600000),tries:(+prev.tries||0)+1};
       try{localStorage.setItem(storage,JSON.stringify(history))}catch{fallback=true}
     }
+    let stopping=false;
+    function transport(active){
+      stopping=active;
+      for(const b of [$('cPlay'),$('cCards').querySelector('.cEar')]){
+        if(!b)continue;
+        if(active){
+          if(!b.dataset.playLabel)b.dataset.playLabel=b.textContent;
+          b.textContent='Остановить';
+        }else if(b.dataset.playLabel){b.textContent=b.dataset.playLabel;delete b.dataset.playLabel}
+      }
+    }
+    function togglePlayback(){
+      if(stopping){cancel();paint();return}
+      playQuestion();
+    }
     function cancel(){
+      if(stopping)transport(false);
       cancelAnimationFrame(frame);frame=0;
       if(!url)return;
       player.onplaying=player.onended=player.onerror=player.onpause=player.ontimeupdate=null;
@@ -3019,9 +3066,13 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
         glow(light);focus=light<0?null:chords[k];paint();
         if(!player.paused)frame=requestAnimationFrame(tick);
       }
-      function idle(){lastLit=-2;cancelAnimationFrame(frame);frame=0;focus=null;glow(-1);paint()}
+      function idle(){if(token!==url)return;if(stopping)transport(false);lastLit=-2;cancelAnimationFrame(frame);frame=0;focus=null;glow(-1);paint()}
       function fail(){if(token===url){idle();error='Не удалось начать звук. Нажми на карточку или кнопку ещё раз.';message()}}
-      player.onended=player.onpause=idle;player.onplaying=tick;
+      player.onended=player.onpause=idle;player.onplaying=()=>{
+        if(token!==url||player.paused)return;
+        if(!earTask()&&!lab()&&player.duration>10)transport(true);
+        tick();
+      };
       player.onerror=fail;player.hidden=true;player.src=token;player.play().catch(fail);
       message();
     }
@@ -3100,7 +3151,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
           k.classList.toggle('answer',!!tone);
           k.classList.toggle('rootLight',!!tone&&pc===rootPC(answer));
           k.setAttribute('aria-pressed',String(!!tone));
-          k.firstChild.textContent=tone?pretty(tone.name):getOpts().names&&P.whites.includes(pc)?P.notes[pc]:'';
+          k.firstChild.textContent=tone?pretty(tone.name):trainer?.keyLabel(pc)||(getOpts().names&&P.whites.includes(pc)?P.notes[pc]:'');
         }
         return;
       }
@@ -3169,6 +3220,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       if(!modeBar.hidden)P.hearingControl(modeBar,()=>{cancel();paint()},!studyMode());
       $('cDirect').hidden=!context()||!done;
       $('cDirect').textContent='Без подготовки';
+      delete $('cPlay').dataset.playLabel;
       $('cPlay').textContent=lab()?'▶ Повторить':done||context()?'▶ Фраза':kind==='fill'?'▶ С пропуском':'▶ Слушать';
       if(bridge()&&!done)$('cPlay').textContent='▶ С пропуском';
       if(seven()&&!done&&!reverse())$('cPlay').textContent='▶ Тоника';
@@ -3216,9 +3268,9 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       if(cooking()){
         // The editable cards already contain the score.
       }else if(ear()&&!done){
-        const b=document.createElement('button');b.type='button';b.className='cEar';b.textContent=kind==='build'?'▶ Слушать тонику':'▶ Слушать без нот';b.onclick=playQuestion;area.append(b);
+        const b=document.createElement('button');b.type='button';b.className='cEar';b.textContent=kind==='build'?'▶ Слушать тонику':'▶ Слушать без нот';b.onclick=togglePlayback;area.append(b);
       }else if(context()&&!bridge()&&!done){
-        const b=document.createElement('button');b.type='button';b.className='cEar';b.textContent='▶  Дом   ·   ?   ·   Дом';b.onclick=()=>studyPlay(seq);area.append(b);
+        const b=document.createElement('button');b.type='button';b.className='cEar';b.textContent='▶  Дом   ·   ?   ·   Дом';b.onclick=togglePlayback;area.append(b);
       }else{
         const printed=audible();
         const tonic=home().I.roman;
@@ -3251,6 +3303,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       }
       const seen=pool.filter(x=>history[x.id]),due=seen.filter(x=>history[x.id].due<=Date.now());
       $('cStats').textContent=(cooking()&&kitchen.blank?'Для экспорта MIDI заполни пропуск или отбрось пробу':cooking()?`MIDI · ${kitchen.bpm} BPM · по четверти`:lab()?`MIDI · ${seq.length} аккордов, по четверти, без темпа`:`Знакомо ${seen.length}/${pool.length} · повторить ${due.length}`)+(fallback?' · только до закрытия':'')+' · ';
+      if(stopping)transport(true);
       message();paint();
     }
     function finish(giveUp){
@@ -3366,7 +3419,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       $('earTry').textContent=exploring?'Отвечать':'Подобрать без оценки';
       message();paint();
     };
-    $('cPlay').onclick=playQuestion;
+    $('cPlay').onclick=togglePlayback;
     $('cDirect').onclick=()=>studyPlay(phrase(home(),item.target,'direct'),-1,true);
     $('cAgain').onclick=()=>{cancel();got.clear();positions.clear();wrong.clear();feedback=error='';draw()};
     $('cHint').onclick=()=>act('hint');
@@ -3391,7 +3444,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
     };
     labels();
     function resetMidi(){if(trainerActive)trainer.resetMidi();clearGesture();down.clear();wrong.clear();waitingRelease=false}
-    return {stopAudio(){cancel();inspect();paint()},commandKey:()=>pianoNext()||reverse()&&!done,enter(){if(!item||earTask())prepare();else draw()},leave(){if(trainerActive){trainer.leave();trainerActive=false}$('cData').hidden=false;$('sendPhrase').hidden=true;cancel();resetMidi();$('cadExplain').hidden=true},act,paint,midi,
+    return {stopAudio(){cancel();inspect();paint()},commandKey:()=>earTask()?trainer?.isCommand():pianoNext()||reverse()&&!done,enter(){if(!item||earTask())prepare();else draw()},leave(){if(trainerActive){trainer.leave();trainerActive=false}$('cData').hidden=false;$('sendPhrase').hidden=true;cancel();resetMidi();$('cadExplain').hidden=true},act,paint,midi,
       pause(){cancel();resetMidi();paint()},resume(){message();paint()},release,resetMidi};
   };
 })(window);
@@ -3454,6 +3507,7 @@ window.showLesson=function($,opts){
   if(cad==='root')lessons.root[3]+=' После «Дальше» новый вопрос звучит сразу. «Слушать» повторяет его без тоники.';
   if(task==='play'||cad&&cad!=='lab')lessons[task||cad][1].push('В слуховом задании выбери, как слушать: вместе, арпеджио снизу вверх или вместе → арпеджио → вместе. Для оборота каждый проход охватывает всю фразу. Пропуск остаётся тихим.');
   if(!solo&&(task==='play'||cad&&cad!=='lab'))lessons[task||cad][1].push('После ответа нажми на ноту на стане. Ты услышишь её отдельно, а затем весь аккорд.');
+  if(solo)lessons[cad][1].push('Чтобы выбрать ответ, нажми подписанную клавишу в любой октаве. B повторяет пример, после решения любая клавиша открывает следующий и сразу его играет. В режиме «Сыграть» вводи сам аккорд.');
   if(solo)lessons[cad][1].push('После ответа нажми на ноту на стане или на её букву. Она прозвучит отдельно, затем в составе аккорда. Попробуй продолжить её голосом.');
   const [idea,steps,example,note]=lessons[mode||task||cad];
   $('lessonTitle').textContent=active.textContent.trim()+' · Как заниматься?';
