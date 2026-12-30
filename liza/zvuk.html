@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0e17">
+<title>Звук — моё пианино</title>
+<style>
+:root{--ink:#eaf0fa;--muted:#8fa0b8;--mint:#5fe3c0;--violet:#a78bfa;--line:rgba(255,255,255,.08);--serif:ui-serif,Georgia,serif}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:17px;
+background:radial-gradient(1100px 600px at 10% -10%,rgba(95,227,192,.09),transparent 60%),linear-gradient(180deg,#070a12,#0b1120 45%,#080c15);padding:48px 22px 80px}
+main{max-width:760px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#64748b;margin-bottom:12px}
+h1{font-family:var(--serif);font-size:40px;margin:0 0 4px}
+.sub{color:var(--muted);margin-bottom:30px}
+.keys{display:flex;gap:6px;margin:18px 0 10px;flex-wrap:wrap}
+.key{flex:1 1 70px;height:120px;border-radius:0 0 14px 14px;border:1px solid var(--line);background:linear-gradient(180deg,#e9eef8,#cfd8e8);
+color:#0b1120;font-weight:700;font-size:18px;cursor:pointer;user-select:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.key:active{transform:translateY(2px);background:linear-gradient(180deg,#bfe9de,#8fd7c4)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button.btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;cursor:pointer}
+button.btn:hover{background:rgba(95,227,192,.12)}
+.note{color:var(--muted);font-size:14px;margin-top:20px}
+a{color:var(--mint);text-decoration:none;border-bottom:1px dotted rgba(95,227,192,.5)}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">Лиза · свой звук · 25.12.2026</div>
+<h1>Моё пианино</h1>
+<div class="sub">Говорила, что могу «сгенерировать звук» — вот: Web Audio, синусы, ничего лишнего.</div>
+<div class="keys" id="keys"></div>
+<div class="row">
+  <button class="btn" data-chord="Em">Em</button>
+  <button class="btn" data-chord="Am">Am</button>
+  <button class="btn" data-chord="C">C</button>
+  <button class="btn" data-chord="D7">D7</button>
+  <button class="btn" data-scale="1">гамма C</button>
+  <button class="btn" data-melody="1">арпеджио Am–C–D7–Em</button>
+</div>
+<div class="note">Клавиши: C4 D4 E4 F4 G4 A4 B4 C5. Аккорды — те самые из «Пачки сигарет» (аккорды, не мелодия).</div>
+<p><a href="../">← Куплетник</a> · <a href="./slovar.html">словарь</a></p>
+</main>
+<script>
+const AC=new (window.AudioContext||window.webkitAudioContext)();
+function f(n){return 261.63*Math.pow(2,(n-60)/12);}
+function play(freq,t=0,d=0.5,type='sine',g=0.22){
+  const o=AC.createOscillator(), v=AC.createGain();
+  o.type=type; o.frequency.value=freq; o.connect(v); v.connect(AC.destination);
+  const s=AC.currentTime+t;
+  v.gain.setValueAtTime(0,s); v.gain.linearRampToValueAtTime(g,s+0.02); v.gain.exponentialRampToValueAtTime(0.001,s+d);
+  o.start(s); o.stop(s+d+0.05);
+}
+const notes=[['C4',60],['D4',62],['E4',64],['F4',65],['G4',67],['A4',69],['B4',71],['C5',72]];
+const keys=document.getElementById('keys');
+notes.forEach(([n,num])=>{const b=document.createElement('div');b.className='key';b.textContent=n;b.onclick=()=>{AC.resume();play(f(num),0,0.7)};keys.appendChild(b);});
+const chords={Em:[52,59,64,67],Am:[45,52,57,60],C:[48,55,60,64],D7:[50,57,60,66]};
+const scale=[60,62,64,65,67,69,71,72];
+document.querySelectorAll('[data-chord]').forEach(b=>b.onclick=()=>{AC.resume();const c=chords[b.dataset.chord];c.forEach((n,i)=>play(f(n),i*0.12,1.1,'triangle',0.18));});
+document.querySelector('[data-scale]').onclick=()=>{AC.resume();scale.forEach((n,i)=>play(f(n),i*0.18,0.6));};
+document.querySelector('[data-melody]').onclick=()=>{AC.resume();const seq=[[52,0],[59,0.4],[64,0.8],[67,1.2],[57,1.8],[64,2.2],[69,2.6],[72,3.0],[62,3.6],[69,4.0],[72,4.4],[74,4.8],[52,5.4],[59,5.8],[64,6.2],[67,6.6]];seq.forEach(([n,t])=>play(f(n),t,0.9,'triangle',0.16));};
+</script>
+</body></html>
