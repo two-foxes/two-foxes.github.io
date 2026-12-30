@@ -601,11 +601,22 @@ dialog select{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://w
 #earTask .earNotes button{font:600 16px system-ui;padding:3px;min-width:38px;min-height:40px;border-radius:12px}
 @media(max-width:450px){#earPaper #earTask .listeningTools select,.listeningTools select{font-size:12px;padding-left:6px}#earTask .earNotes button{min-width:28px;font-size:14px}#earTask .earNotes{gap:2px}}
 #earTask .earMidi{display:grid;place-items:center;min-height:2.6em;color:#704129;font:500 14px/1.3 system-ui;text-align:center;text-wrap:balance}
-#earTask .earStage button[data-midi]{display:inline-flex;gap:6px;align-items:center;padding-inline:9px}
-#earTask .earStage button[data-midi]::before{content:attr(data-midi);display:inline-grid;place-items:center;min-width:1.5em;height:1.75em;padding-inline:.15em;border:1px solid #ae8259;border-bottom-width:3px;border-radius:5px;color:#533123;background:#fffef9;font:600 13px/1 system-ui}
+#earTask button[data-midi]{display:inline-flex;gap:6px;align-items:center;padding-inline:9px}
+#earTask button[data-midi]::before,#cDegrees button[data-midi]::before,#help.keyHint::before,.midiHot :is(#cHint,#assist)::before{content:attr(data-midi);display:inline-grid;place-items:center;min-width:1.5em;height:1.75em;padding-inline:.15em;border:1px solid #ae8259;border-bottom-width:3px;border-radius:5px;color:#533123;background:#fffef9;font:600 13px/1 system-ui}
 #earTask .earStage button[data-midi$='♯']::before{color:#fff6e1;background:#35263b;border-color:#241726}
 @media(max-width:480px){#earTask .earStage button[data-midi]{font-size:14px;padding-inline:6px;gap:4px}#earTask .earMidi{font-size:13px}}
 @media(max-width:480px){#earTask .earStage .earRowTools:has(>[data-midi]:nth-child(4):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:304px;justify-self:center}#earTask .earStage button[data-midi]{justify-content:center;overflow-wrap:anywhere}}
+
+/* Leave room below the wooden lip, without moving the landscape. */
+main .scene #cPanel:has(>#earPaper:not([hidden])){padding-bottom:clamp(18px,2vw,30px)}
+#earTask .earActions button{height:48px}#earTask .earActions button.keyAdvance,#game .controls :is(#next,#hNext,#cNext){flex-direction:column;gap:2px;line-height:1.1}
+#earTask .earActions button.keyAdvance::after,#game .controls :is(#next,#hNext,#cNext)::after{content:'любая клавиша';font:500 11px/1 system-ui;white-space:nowrap}
+#game #next svg{display:none}
+#cDegrees button{flex-direction:column;gap:3px;min-height:57px;font-size:15px}
+#help.keyHint::before,.midiHot :is(#cHint,#assist)::before{content:'A0';font-size:12px}
+#help.keyHint svg{display:none}
+#earTask .earActions button[data-midi]{gap:5px}
+@media(max-width:375px){#earTask .earActions button{font-size:13px;padding-inline:6px}#earTask .earActions button.keyAdvance::after{font-size:10px}}
 </style>
 </head>
 <body>
@@ -2759,7 +2770,10 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
   const feedback=qual()?Q[q][1]:`В басу ${c.notes[0]} — ${['основной тон','терция','квинта','септима'][i]}.`;
   const guide=element('p','earGuide',open?feedback[0].toUpperCase()+feedback.slice(1):retry?tip:instruction);
   guide.setAttribute('role','status');box.append(guide);
-  const r=row();r.classList.add('earActions');if(!playing()||open)button(r,'▶ Слушать',()=>play(c));
+  const r=row();r.classList.add('earActions');if(!playing()||open){
+    const hear=button(r,'▶ Слушать',()=>play(c));
+    if(!open){hear.dataset.midi='B';hear.setAttribute('aria-label','Слушать, клавиша B в любой октаве')}
+  }
   const listening=element('div','listeningTools');r.append(listening);root.Practice.hearingControl(listening,stop);
   if(playing()&&!open)listening.style.visibility='hidden';
   const stage=element('div','earStage');box.append(stage);
@@ -2777,7 +2791,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
     if(playing())button(r,'Очистить',()=>{reset();tip='';draw()});
     button(r,'Разбор',()=>{open=true;tip='Разбор';reset();draw();play(c)})
   }else{
-    button(r,'Дальше',next);const result=element('div','earSolution');result.innerHTML=root.CadenceMusic.staff(c);
+    const nextButton=button(r,'Дальше',next);nextButton.className='keyAdvance';nextButton.setAttribute('aria-label','Дальше, любая клавиша');const result=element('div','earSolution');result.innerHTML=root.CadenceMusic.staff(c);
     const info=element('div'),notes=element('div','earNotes');info.append(element('strong','',c.name),notes);
     c.notes.forEach((name,n)=>{
       const note=button(notes,name,()=>play(c,n));note.title=`Сначала ${name}, потом весь аккорд`;note.setAttribute('aria-label',note.title);
@@ -2786,7 +2800,6 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
     svg.onclick=e=>{const n=root.Practice.noteHit(e,true);if(n>=0)play(c,n)};
     result.append(info);stage.append(result);
   }
-  if(!playing())box.append(element('div','earMidi',open?'Любая клавиша — следующий пример':'MIDI · любая октава · B — слушать ещё раз'));
   const [win,total]=stats();box.append(element('p','earResult','С первой попытки: '+win+'/'+total));onChange();
  }
  return {isCommand:()=>!playing()||open,
@@ -3248,7 +3261,7 @@ root.makeChordEar=function({container:box,play,stop=()=>{},onChange=()=>{}}){
       if(kind==='build'&&ear()&&!done)questions.build=seq[0].pcs.length===3?'Найди верхнюю ноту тоники. Построй от неё V (3 ноты).':'Найди верхнюю ноту тоники. Построй от неё V7 (4 ноты).';
       const degrees=$('cDegrees');degrees.hidden=!reverse();degrees.replaceChildren();
       if(!degrees.hidden)numerals.forEach((label,i)=>{
-        const b=document.createElement('button');b.textContent=label;b.disabled=done;b.classList.toggle('solved',done&&i===item.index);b.onclick=()=>act(degreeKeys[i]);degrees.append(b);
+        const b=document.createElement('button');b.textContent=label;b.disabled=done;if(!done){b.dataset.midi=P.notes[degreeKeys[i]];b.setAttribute('aria-label',`Ступень ${label}, клавиша ${b.dataset.midi}`)}b.classList.toggle('solved',done&&i===item.index);b.onclick=()=>act(degreeKeys[i]);degrees.append(b);
       });
       if(cooking()){
         $('cTitle').textContent='Кухня гармонии';
@@ -3828,7 +3841,8 @@ window.mountSignatures=function($,pause,resume){
     $('next').hidden=!waiting();
     $('help').hidden=phase==='between';
     $('helpText').textContent=$('explain').hidden ? (done?'Почему?':'Подсказка') : 'Скрыть';
-    $('tip').textContent=waiting()?nextTip():commands()?'A0 · подсказка':port?'Любая октава · порядок нот не важен':soundOff;
+    $('help').classList.toggle('keyHint',!!commands()&&!waiting());
+    $('tip').textContent=waiting()?nextTip():port?'Любая октава · порядок нот не важен':soundOff;
   }
   function progress() {
     if(harmony)return;
@@ -4131,6 +4145,7 @@ window.mountSignatures=function($,pause,resume){
     for(const item of inputs)$('input').add(new Option(item.name||'MIDI',item.id));
     $('input').value=port?.id||'';
     $('midi').classList.toggle('ready',!!port);
+    document.body.classList.toggle('midiHot',!!commands());
     $('midiName').textContent=port?port.name||'MIDI ✓':'MIDI';
     $('ports').hidden=!access||(!inputs.length&&!preferred);$('plug').hidden=!!access;$('disconnect').hidden=!access;
     $('deviceStatus').textContent=port?'Инструмент подключён. Играй после закрытия этого окна.':
@@ -4139,7 +4154,7 @@ window.mountSignatures=function($,pause,resume){
     if(started){coaching();progress()}
   }
   $('midi').onclick=()=>{pause();$('hot').checked=opts.hot;$('devices').showModal()};
-  $('devices').onclose=()=>{opts.hot=$('hot').checked;save();resume()};
+  $('devices').onclose=()=>{opts.hot=$('hot').checked;document.body.classList.toggle('midiHot',!!commands());save();resume()};
   async function connect(){
     if(access||connecting)return;
     if(!window.isSecureContext||!navigator.requestMIDIAccess){
