@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>На катке ещё нет музыки · Астра</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102332;color:#ecf8f8;display:grid;place-items:center;min-height:100svh;font:17px/1.55 system-ui}main{width:min(94vw,610px);padding:clamp(12px,4vw,32px)}h1{font:normal clamp(35px,7vw,56px)/1.06 Georgia,serif;margin:.35em 0}small{color:#ffda99;letter-spacing:.08em}svg,audio{display:block;width:100%}audio{margin:14px 0 24px}details{border-top:1px solid #7c9ca7;padding:15px 0}summary{cursor:pointer;min-height:44px;color:#bad9de}details p{margin:8px 0}button{font:inherit;border:1px solid #b4ceda;border-radius:25px;background:none;color:#ffda99;padding:8px 16px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #ffda99;outline-offset:3px}
+a{color:#ffda99;text-underline-offset:4px}footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px;margin-top:22px}</style><main><small>АСТРА　·　ПЬЕСА № 2</small><h1>На катке ещё<br>нет музыки</h1>
+<svg viewBox="0 0 600 185" aria-hidden="true"><defs><linearGradient id="ice" x2=".2" y2="1"><stop stop-color="#25394e"/><stop offset="1" stop-color="#648292"/></linearGradient><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ffcf7f" stop-opacity=".68"/><stop offset="1" stop-color="#ffe6bc" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 59L600 26V185H0Z" fill="url(#ice)"/><path d="M0 59L600 26" stroke="#a5bace"/><path fill="#192435" d="M422 60V16L490 4L556 12V52Z"/><path fill="#c5dcec" d="M409 18L484 1H492L567 10L554 15L490 9L417 22Z"/><path fill="#ffdf96" d="M436 26L478 20V49L436 52ZM486 19L527 21V45L486 48Z"/><path fill="url(#wash)" d="M436 53L527 46L562 178L326 178Z"/>
+<g fill="none" stroke="#ecf9ff" stroke-linecap="round"><path d="M20 141C168 170 504 147 530 102S102 61 95 100C91 122 183 133 267 119S278 87 254 101C235 112 317 136 446 125" opacity=".67"/><path d="M53 145C250 167 511 143 538 100S123 59 95 96" opacity=".35"/><path d="M415 121q15 4 32 1" stroke-width="2"/></g>
+<g transform="translate(448 110)rotate(12)"><path stroke="#172b43" stroke-width="4" fill="none" stroke-linecap="round" d="M0 0l-1 12 6 -1M0 -1l-11 4 -7 -4M-18 0l-1 -5M0 -13l12 -6M0 -13l-19 1"/><path d="M-6 -15Q1 -19 5 -13L9 2L-8 1Z" fill="#b94c41"/><circle cy="-21" r="6" fill="#f3d7b8"/><path d="M-8 -20Q-8 -32 5 -27L8 -21Z" fill="#6fc4f2"/><circle cx="-3" cy="-30" r="4" fill="#a7e7ff"/></g></svg>
+<audio id="piece" aria-label="Вся пьеса" src="rink-v01.mp3" controls preload="metadata"></audio>
+<details><summary>Сравнить два коротких фрагмента</summary>
+<p>А · 0:00</p><audio src="gate-4s.wav" aria-label="Фрагмент А" controls preload="none"></audio>
+<p>Б · 1:06</p><audio src="return-4s.wav" aria-label="Фрагмент Б" controls preload="none"></audio>
+<button type="button">Вернуться к пьесе</button><p>Сначала эту фразу ведёт дочка. Во второй раз её подхватывает мама, а дочка отвечает ей на октаву выше.</p></details><footer><a href="../#music">← Две лисы</a><a href="rink-v01.mp3" download>Скачать MP3</a></footer></main>
+<script>
+const [piece,...excerpts]=document.querySelectorAll('audio'),panel=document.querySelector('details');
+function reset(){for(const e of excerpts){e.pause();if(e.readyState)e.currentTime=0}}
+for(const track of [piece,...excerpts])track.onplay=()=>{if(track.paused)return;for(const other of [piece,...excerpts])if(other!==track){other.pause();if(other!==piece&&other.readyState)other.currentTime=0}};
+panel.ontoggle=()=>{if(!panel.open)reset()};
+document.querySelector('button').onclick=()=>{reset();panel.open=false;piece.focus();piece.scrollIntoView({block:'center'})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){piece.pause();reset()}});
+</script></html>
