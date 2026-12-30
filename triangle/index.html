@@ -11,7 +11,14 @@
 <p>Если хочется, сначала сравни две версии.</p><div class="actions"><button id="practice">▶ Репетиция</button><button id="tail">▶ Только финал концерта</button></div>
 <p>Что сделал треугольник?</p><div class="actions" id="choice"><button>Поторопился</button><button>Опоздал</button><button>Взял выходной</button></div><p id="feedback" role="status"></p>
 <button id="why" aria-expanded="false" aria-controls="explanation">А что сделал оркестр?</button>
-<div id="explanation" hidden><p><b>Сделал вид, что так и было.</b></p><p>На репетиции треугольник звенит вместе с последним до-мажорным аккордом. На концерте оркестр уже закончил, а через четыре доли после начала аккорда раздаётся одинокий «дзинь».</p><p>И тут музыканты тихонько добавляют ещё один до мажор. Получается, что треугольник дал им вступление. Повышен до дирижёра.</p><p>Попробуй отстучать ровный пульс под три коротких аккорда перед финалом. На длинном скажи «раз» и считай дальше. На следующем «раз» его и услышишь.</p></div></section>
+<div id="explanation" hidden><p><b>Спас репутацию коллеги. И нечаянно назначил его дирижёром.</b></p>
+<p>На репетиции треугольник вступил вместе со всем оркестром на последнем до-мажорном аккорде. Красиво. Торжественно. Треугольника за всеми этими людьми почти не слышно.</p>
+<p>На концерте он дождался, пока они заткнутся.</p>
+<p style="text-align:center;font:italic 30px Georgia,serif;color:#ffcf8a">Дзинь.</p>
+<p>И тут оркестр тихонько сыграл ещё один до мажор. Теперь послушай финал с точки зрения треугольника: он дал сигнал, и весь оркестр вступил по его команде.</p>
+<p><b>Из объяснительной:</b><br>«Я вступил на раз. Что у нас с дирижёром разные разы, выяснилось уже на концерте».</p>
+<p>Проверим показания. Отстукивай ровный пульс под три коротких аккорда. На длинном начни считать: <b>раз, два, три, четыре…</b> На следующем «раз» и звякнет. Ровно на такт позже. Размер 4/4, темп 120 ударов в минуту — две секунды опоздания.</p>
+<p>Для поезда — в пределах нормы. Для треугольника — сольная карьера.</p></div></section>
 <footer><a href="../#miniatures">← К миниатюрам</a></footer></main>
 <script>
 const $=id=>document.getElementById(id),a=$('music'),bar=document.querySelector('progress');let current=null,unlocked=false;
@@ -22,6 +29,6 @@ for(const id of ['show','practice','tail']){const b=$(id);b.dataset.title=b.text
 }}
 a.ontimeupdate=()=>{bar.value=a.currentTime};a.onpause=()=>{if(a.paused&&current){current.textContent=current.dataset.title;$('where').textContent='Можно послушать ещё раз.'}};
 a.onended=()=>{if(current)current.textContent=current.dataset.title;current=null;$('where').textContent='Занавес.';if(!unlocked){unlocked=true;$('reveal').hidden=false;$('show').dataset.title=$('show').textContent='▶ Ещё раз с начала'}};
-for(const [i,b] of [...$('choice').children].entries())b.onclick=()=>{for(const x of $('choice').children)x.setAttribute('aria-pressed',String(x===b));$('feedback').textContent=['Сравни последний длинный аккорд и звон. Что прозвучало раньше?','Да! Зато его услышал весь зал.','Был на работе. Даже выступил соло.'][i]};
+for(const [i,b] of [...$('choice').children].entries())b.onclick=()=>{for(const x of $('choice').children)x.setAttribute('aria-pressed',String(x===b));$('feedback').textContent=['Поторопился дирижёр. Уже успел поклониться. Послушай, кто играл последним перед «дзинь».','Да! И ведь попал точно в долю. Сейчас выясним, в чью.','Нет, на записи он есть. За пятнадцать секунд отработал весь свой репертуар.'][i]};
 $('why').onclick=()=>{const e=$('explanation');e.hidden=!e.hidden;$('why').setAttribute('aria-expanded',String(!e.hidden));$('why').textContent=e.hidden?'А что сделал оркестр?':'Свернуть разбор'};
 </script></html>
